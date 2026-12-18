@@ -126,7 +126,7 @@ Anti-reference: no techy SaaS / landing-page look (gradients, glassmorphism, glo
 A warm, low-saturation paper palette with a single deep red accent.
 
 ### Primary
-- **Oxblood Stamp** (#9E2B25): the seal, kicker text, italic emphasis in headings, the active door ring, the hover tick on closed doors.
+- **Oxblood Stamp** (#9E2B25): the seal, kicker text, italic emphasis in headings, the active door ring, the wax-seal door numerals and the Oggi tag.
 - **Deep Oxblood** (#7A1F1B): text on open-door captions and links in the footer, where the lighter oxblood would be too bright.
 
 ### Neutral
@@ -161,7 +161,7 @@ A warm, low-saturation paper palette with a single deep red accent.
 
 ## Layout
 
-Single column container max 1240px with fluid side padding (24px to 72px). Sections alternate between asymmetric two-column grids (7/5, 5/7, 3/2 for calendar and detail) divided by hairline rules. The doors form a 5-column grid with 14px gaps (10px under 900px); Christmas Day spans two columns. Vertical rhythm uses large clamp()-based padding (56-112px) between sections. Under 900px everything stacks to one column and the detail panel stops being sticky; under 520px doors become 4 columns and Christmas spans all four.
+Single column container max 1240px with fluid side padding (24px to 72px). Sections alternate between asymmetric two-column grids (7/5, 5/7, 3/2 for calendar and detail) divided by hairline rules. The doors form a 5-column grid with 14px gaps (10px under 900px). Vertical rhythm uses large clamp()-based padding (56-112px) between sections. Under 900px everything stacks to one column and the detail panel becomes a modal bottom sheet; under 520px doors become 4 columns and Christmas spans all four as a wide door. On desktop the sticky panel caps at the viewport height and scrolls internally so the pairing and share action stay reachable on short laptops.
 
 ## Elevation & Depth
 
@@ -182,13 +182,21 @@ Soft, tactile corners on the interactive objects (20px doors and panel, 12px ima
 ## Components
 
 ### Doors
-- **Closed:** Closed Door Tan, 20px radius, 1px inset outline, serif number centered; hover or focus reveals a short oxblood underline tick.
+- **Closed:** Closed Door Tan stock, 20px radius, 1px inset outline, with the day number set in oxblood inside a small wax-seal impression (outline ring + inner hairline). Hover and focus press the seal solid oxblood with cream type.
 - **Open:** Open Door Cream with the illustration (84%, 12px radius); flips in via rotateY over 320ms ease-out. The name lives in the button's accessible label and the detail panel, not on the door.
-- **Active:** 2px oxblood inset ring. Focus-visible adds a 2px oxblood outline with 3px offset.
-- **Christmas door:** spans two columns, wider aspect ratio.
+- **Active:** 2px oxblood inset ring plus `aria-current="true"`. Focus-visible adds a 2px oxblood outline with 3px offset.
+- **Today:** Visible oxblood "Oggi" tag at the top of the door during Dec 1–25; carries `aria-current="date"` when not active. Outside Advent no today tag renders.
+- **Christmas door:** filled oxblood wax seal; spans all four columns as a 3.2:1 door under 520px.
 
 ### Detail Panel
-Open Door Cream, 20px radius, 32px padding, sticky on desktop. Empty state shows italic Fraunces prompt; selected state rises in (8px, 320ms). Ends with a hairline-separated pairing block.
+Open Door Cream, 20px radius, 32px padding, sticky on desktop with a viewport-capped height and internal scroll. Empty state shows italic Fraunces prompt; selected state rises in (8px, 320ms). Ends with a hairline-separated pairing block, an outlined share action, and (for unopened previews reached by Next, Previous or a shared link) an outlined "Open door" action. Under 900px it becomes a modal bottom sheet with the page behind it made inert.
+
+### Buttons
+- **Hero CTA:** the single filled button — oxblood fill, seal-cream type, deep oxblood on hover.
+- **Share / panel actions:** outlined — transparent ground, oxblood border and type, fills on hover. Share falls back to a persistent selectable link field when neither the native sheet nor clipboard is available.
+
+### Finale
+A native modal dialog fired only when the visitor actually opens the 25th door: a 7×4 wall of all 25 portrait prints (5×6 under 640px), with La Grande Tagliere as the 2×2 (mobile 2×3) hero. Paper ground wraps the wall; below it sit the italic deadpan line and the outlined "Send the calendar" action. Close returns focus to the door that completed the board.
 
 ### Seal / Wordmark
 46px oxblood circle with an italic serif initial and a faint inset cream ring, next to a serif name and a tiny uppercase sub-label.
@@ -202,7 +210,7 @@ Inline links with a hairline underline that turns oxblood on hover.
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep oxblood to one accent per view (seal, emphasized word, active state).
+- **Do** keep oxblood to one accent per view (seal, emphasized word, active state, wax-seal numerals).
 - **Do** divide sections with 1px hairlines at 12% ink.
 - **Do** keep motion short (320ms ease-out) and honor `prefers-reduced-motion`.
 - **Do** keep copy blocks to 52-62ch.
@@ -210,5 +218,6 @@ Inline links with a hairline underline that turns oxblood on hover.
 ### Don't:
 - **Don't** introduce gradients, glassmorphism, glows, or any techy SaaS/landing-page styling.
 - **Don't** add Christmas-card clichés (snowflakes, green/red candy palette) or a second chromatic color.
+- **Don't** add a second filled button; the hero CTA owns the filled style.
 - **Don't** use shadows on surfaces; only illustrations get a lift.
 - **Don't** bold headings; use Fraunces 300 with an italic 500 wink.

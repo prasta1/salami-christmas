@@ -29,6 +29,7 @@
     --hairline: rgba(46, 42, 37, .12);
     --display: 'Fraunces', 'Times New Roman', serif;
     --text: 'Figtree', 'Helvetica Neue', Arial, sans-serif;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -49,7 +50,7 @@
     z-index: 40;
     opacity: .045;
     mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-image: var(--grain);
   }
   .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(24px, 5vw, 72px); }
 
@@ -93,7 +94,6 @@
   .hero-art .p-b { width: 54%; right: 0; top: 0; transform: rotate(4deg); z-index: 2; }
   .hero-art .p-c { width: 42%; right: 6%; bottom: 0; transform: rotate(-1.5deg); z-index: 3; }
   .hero-cta { margin-top: 28px; }
-  .door.today .num::after { opacity: 1; }
 
   /* ---------- calendar section ---------- */
   .cal-head { padding-top: 40px; padding-bottom: 28px; border-top: 1px solid var(--hairline); display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
@@ -115,27 +115,54 @@
     perspective: 600px;
     -webkit-tap-highlight-color: transparent;
   }
+  /* Closed doors carry the day number as a small wax-seal impression in oxblood:
+     an outline ring on butcher-paper stock, pressed solid on hover and focus. */
   .door .num {
-    font-family: var(--display); font-weight: 500; font-size: clamp(22px, 2.4vw, 30px);
-    color: var(--ink); transition: opacity 320ms ease-out;
+    display: grid; place-items: center;
+    width: clamp(40px, 4vw, 50px); aspect-ratio: 1;
+    border-radius: 50%;
+    color: var(--accent);
+    font-family: var(--display); font-weight: 500;
+    font-size: clamp(19px, 2vw, 26px); line-height: 1;
+    box-shadow: inset 0 0 0 1px rgba(158, 43, 37, .55), inset 0 0 0 3px #E9DCC0, inset 0 0 0 4px rgba(158, 43, 37, .25);
+    transition: opacity 320ms ease-out, background 320ms ease-out, color 320ms ease-out, box-shadow 320ms ease-out;
   }
-  .door .num::after {
-    content: ""; display: block; width: 18px; height: 2px; background: var(--accent);
-    margin: 8px auto 0; opacity: 0; transition: opacity 320ms ease-out;
+  .door.christmas .num {
+    background: var(--accent); color: #F6EFDF;
+    box-shadow: inset 0 0 0 1px rgba(246, 239, 223, .4), inset 0 0 0 4px rgba(246, 239, 223, .2);
   }
-  .door:hover .num::after, .door:focus-visible .num::after { opacity: 1; }
+  @media (hover: hover) {
+    .door:hover .num { background: var(--accent); color: #F6EFDF; box-shadow: inset 0 0 0 1px rgba(246, 239, 223, .4), inset 0 0 0 4px rgba(246, 239, 223, .2); }
+    .door.christmas:hover .num { background: var(--accent-deep); }
+  }
+  .door:focus-visible .num { background: var(--accent); color: #F6EFDF; box-shadow: inset 0 0 0 1px rgba(246, 239, 223, .4), inset 0 0 0 4px rgba(246, 239, 223, .2); }
+  .door:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .door .today-tag {
+    position: absolute; top: 7px; left: 50%; transform: translateX(-50%);
+    z-index: 2; padding: 2px 6px; border-radius: 2px;
+    background: #E9DCC0; color: var(--accent);
+    font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; line-height: 1.2;
+    pointer-events: none;
+  }
+  .door.open .today-tag { background: #F6F0E2; }
   .door .meat-mini { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transform: rotateY(90deg); transition: opacity 320ms ease-out, transform 320ms ease-out; pointer-events: none; }
-  .door .meat-mini svg { width: 68%; height: 68%; }
   .door .meat-mini img { width: 84%; height: 84%; object-fit: cover; border-radius: 12px; box-shadow: 0 2px 10px rgba(43,33,24,.25); }
   .door.open { background: #F6F0E2; }
   .door.open .num { opacity: 0; }
   .door.open .meat-mini { opacity: 1; transform: rotateY(0deg); }
   .door.active { box-shadow: inset 0 0 0 2px var(--accent); }
-  .door:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .door.christmas .num { color: var(--accent); }
 
   /* ---------- detail panel ---------- */
-  .detail { position: sticky; top: 32px; background: #F6F0E2; border-radius: 20px; box-shadow: inset 0 0 0 1px var(--hairline); padding: 32px; min-height: 480px; display: flex; flex-direction: column; }
+  .detail {
+    position: sticky; top: 32px;
+    max-height: calc(100vh - 64px);
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto; overscroll-behavior: contain;
+    scrollbar-width: thin; scrollbar-color: rgba(46, 42, 37, .22) transparent;
+    background: #F6F0E2; border-radius: 20px; box-shadow: inset 0 0 0 1px var(--hairline); padding: 32px; min-height: 480px; display: flex; flex-direction: column;
+  }
+  .detail::-webkit-scrollbar { width: 8px; }
+  .detail::-webkit-scrollbar-thumb { background: rgba(46, 42, 37, .2); border-radius: 4px; }
   .detail .placeholder { margin: auto; text-align: center; color: var(--muted); max-width: 30ch; }
   .detail .placeholder .big { font-family: var(--display); font-style: italic; font-weight: 300; font-size: 24px; color: var(--ink); margin-bottom: 10px; }
   .detail-card { display: none; flex-direction: column; gap: 16px; }
@@ -146,6 +173,7 @@
   .detail-card .art svg { width: 100%; height: auto; display: block; }
   .detail-card .art img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 12px; box-shadow: 0 6px 24px rgba(43,33,24,.28); }
   .detail-card h3 { font-family: var(--display); font-weight: 500; font-size: 30px; line-height: 1.1; }
+  .detail-card h3:focus { outline: none; }
   .detail-card .region { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
   .detail-card p { font-size: 15px; color: var(--ink); }
   .detail-card .pair { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--hairline); font-size: 14px; }
@@ -199,19 +227,92 @@
   .footgrid .links a:hover { border-bottom-color: var(--accent); }
   .footnote { border-top: 1px solid var(--hairline); padding-top: 20px; padding-bottom: 28px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
 
-  /* share + finale */
-  .share-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .share-btn {
+  /* actions: the hero CTA is the only filled button; share and panel actions are outlined */
+  .cta-btn, .share-btn {
     min-height: 44px; padding: 0 18px; border: 1px solid var(--accent); border-radius: 2px;
-    background: var(--accent); color: #F6EFDF; cursor: pointer;
+    cursor: pointer;
     font: 600 12px/1 var(--text); letter-spacing: .14em; text-transform: uppercase;
+    transition: background 320ms ease-out, color 320ms ease-out, border-color 320ms ease-out;
+  }
+  .cta-btn { background: var(--accent); color: #F6EFDF; }
+  .cta-btn:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+  .share-btn { background: transparent; color: var(--accent); }
+  .share-btn:hover { background: var(--accent); color: #F6EFDF; }
+  .cta-btn:focus-visible, .share-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .share-row { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; }
+  .share-note { font-size: 13px; color: var(--muted); }
+  .share-fallback { flex-basis: 100%; display: flex; flex-direction: column; gap: 6px; }
+  .share-fallback-label { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .share-fallback input {
+    width: 100%; min-height: 40px; padding: 8px 10px;
+    border: 1px solid var(--hairline); border-radius: 2px;
+    background: var(--bg); color: var(--ink);
+    font: 400 13px/1.4 var(--text); user-select: all;
+  }
+  .share-fallback input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ---------- finale: the full board, fired on a real 25th open ---------- */
+  .finale-dialog {
+    width: min(1060px, calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 56px clamp(20px, 3.4vw, 40px) clamp(20px, 3.4vw, 40px);
+    border: none; border-radius: 20px;
+    background: var(--bg); color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--hairline);
+    overflow-y: auto; overscroll-behavior: contain;
+    scrollbar-width: thin; scrollbar-color: rgba(46, 42, 37, .22) transparent;
+  }
+  .finale-dialog::backdrop { background: rgba(43, 33, 24, .55); }
+  .finale-dialog::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    border-radius: inherit; opacity: .045; mix-blend-mode: multiply;
+    background-image: var(--grain);
+  }
+  .finale-inner { position: relative; display: flex; flex-direction: column; gap: clamp(16px, 2.8vh, 24px); }
+  .finale-dialog[open] .finale-inner { animation: rise 320ms ease-out; }
+  .finale-wall {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: clamp(5px, 1vw, 11px);
+    width: min(100%, calc((100vh - 300px) * 7 / 4));
+    width: min(100%, calc((100dvh - 300px) * 7 / 4));
+    aspect-ratio: 7 / 4;
+    margin: 0 auto;
+  }
+  .finale-wall img {
+    display: block; width: 100%; height: 100%; object-fit: cover;
+    border: 2px solid #F6F0E2; border-radius: 7px;
+    background: #F6F0E2;
+    box-shadow: 0 2px 8px rgba(43, 33, 24, .24);
+  }
+  .finale-wall .hero-print {
+    grid-column: 3 / span 2; grid-row: 2 / span 2;
+    position: relative; z-index: 1;
+    border-width: 6px; border-radius: 12px;
+    box-shadow: 0 6px 24px rgba(43, 33, 24, .3);
+  }
+  .finale-copy { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+  .finale-line {
+    font-family: var(--display); font-style: italic; font-weight: 300;
+    font-size: clamp(20px, 2.5vw, 26px); line-height: 1.3;
+    max-width: 34ch; text-wrap: balance;
+  }
+  .finale-line:focus { outline: none; }
+  .finale-copy .share-row { justify-content: center; }
+  .finale-copy .share-btn { min-height: 48px; padding: 0 26px; font-size: 13px; }
+  .finale-close {
+    position: absolute; top: 4px; right: 4px; z-index: 4;
+    width: 44px; height: 44px; display: grid; place-items: center;
+    border: 1px solid var(--hairline); border-radius: 50%;
+    background: #F6F0E2; color: var(--ink); cursor: pointer;
     transition: background 320ms ease-out;
   }
-  .share-btn:hover { background: var(--accent-deep); }
-  .share-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .share-note { font-size: 13px; color: var(--muted); }
-  .finale { padding-top: 16px; border-top: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 12px; }
-  .finale p { font-family: var(--display); font-style: italic; font-weight: 300; font-size: 22px; line-height: 1.3; }
+  .finale-close:hover { background: #E7DCC6; }
+  .finale-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   /* bottom-sheet controls: hidden on desktop, where the detail panel is always visible */
   .sheet-backdrop, .sheet-close, .sheet-nav { display: none; }
@@ -221,7 +322,7 @@
     /* detail becomes a bottom sheet so a door tap is visible wherever the door sits */
     .detail {
       position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 60;
-      min-height: 0; max-height: 88dvh; overflow-y: auto; overscroll-behavior: contain;
+      min-height: 0; max-height: 88vh; max-height: 88dvh; overflow-y: auto; overscroll-behavior: contain;
       border-radius: 20px 20px 0 0;
       padding: 28px 20px calc(24px + env(safe-area-inset-bottom));
       transform: translateY(100%); visibility: hidden;
@@ -234,14 +335,12 @@
       opacity: 0; pointer-events: none; transition: opacity 320ms ease-out;
     }
     .sheet-backdrop.show { opacity: 1; pointer-events: auto; }
-    body.sheet-lock { overflow: hidden; }
     .sheet-close {
       display: grid; place-items: center; position: absolute; top: 8px; right: 8px;
       width: 44px; height: 44px; border: none; border-radius: 50%; cursor: pointer;
       background: transparent; color: var(--ink);
     }
     .sheet-close:focus-visible, .sheet-nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .detail-card h3:focus { outline: none; }
     .detail-card .art { width: min(260px, 66%); }
     .sheet-nav { display: flex; gap: 12px; padding-top: 4px; }
     .sheet-nav button[data-step="1"] { margin-left: auto; }
@@ -249,14 +348,34 @@
       min-height: 44px; padding: 0 18px; border: 1px solid var(--hairline); border-radius: 2px;
       background: transparent; color: var(--ink); cursor: pointer;
       font: 600 12px/1 var(--text); letter-spacing: .14em; text-transform: uppercase;
+      transition: border-color 320ms ease-out, color 320ms ease-out;
     }
+    .sheet-nav button:hover { border-color: var(--accent); color: var(--accent); }
     .doors { gap: 10px; }
     .hero-art { max-width: 420px; }
+  }
+  body.scroll-lock { overflow: hidden; }
+  @media (max-width: 900px) and (min-width: 521px) {
+    .door .num { width: clamp(42px, 7vw, 54px); font-size: clamp(19px, 3vw, 26px); }
+  }
+  @media (max-width: 640px) {
+    .finale-dialog { padding: 52px 16px calc(18px + env(safe-area-inset-bottom)); }
+    .finale-wall {
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: repeat(6, 1fr);
+      gap: 6px;
+      width: min(100%, 340px);
+      aspect-ratio: 5 / 6;
+    }
+    .finale-wall .hero-print { grid-column: 2 / span 2; grid-row: 2 / span 3; border-width: 4px; border-radius: 10px; }
+    .finale-wall img { border-width: 1.5px; border-radius: 5px; }
   }
   @media (max-width: 520px) {
     .doors { grid-template-columns: repeat(4, 1fr); }
     .door.christmas { grid-column: span 4; aspect-ratio: 3.2; }
-    .door.christmas .num { font-size: 30px; }
+    .door.christmas .num { width: 54px; font-size: 26px; }
+    .door .num { width: clamp(28px, 8.5vw, 42px); font-size: clamp(14px, 4.3vw, 20px); }
+    .door .today-tag { top: 2px; font-size: 9px; letter-spacing: .1em; padding: 1px 3px; line-height: 1.1; }
     .detail { padding: 28px 20px calc(24px + env(safe-area-inset-bottom)); }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -283,7 +402,7 @@
       <p class="kicker">December 1 &ndash; 25&nbsp;&middot; Free&nbsp;&middot; No account&nbsp;&middot; No refrigeration required</p>
       <h1>Twenty-five days.<br>Twenty-five <em>salumi.</em></h1>
       <p class="lede">Every morning of Advent, open a door. Behind it: an Italian lunch meat, drawn in full ceremonial detail, with its region, its story, and what to drink while it disappears. That is the entire proposition.</p>
-      <button class="share-btn hero-cta" id="todayBtn" type="button">Open today&rsquo;s door</button>
+      <button class="cta-btn hero-cta" id="todayBtn" type="button">Open today&rsquo;s door</button>
       <div class="meta">
         <div><b>25</b><span>Doors</span></div>
         <div><b>0</b><span>Videos of anything else</span></div>
@@ -318,7 +437,7 @@
   </section>
 
   <details class="wrap fineprint">
-  <summary>The fine print, <em>such as it is</em></summary>
+  <summary><span>The fine print, <em>such as it is</em></span></summary>
   <section class="editorial">
     <h2>A calendar with a <em>salume</em> for each day</h2>
     <div class="body">
@@ -377,12 +496,28 @@
   </div>
 </footer>
 
+<dialog class="finale-dialog" id="finale" aria-labelledby="finaleLine">
+  <div class="finale-inner">
+    <div class="finale-wall" id="finaleWall" aria-hidden="true"></div>
+    <div class="finale-copy">
+      <p class="finale-line" id="finaleLine">That is all twenty-five. The calendar is empty. The salumeria is not.</p>
+      <div class="share-row">
+        <button class="share-btn" type="button" data-share="calendar">Send the calendar</button>
+        <span class="share-note" role="status"></span>
+      </div>
+    </div>
+  </div>
+  <button class="finale-close" id="finaleClose" type="button" aria-label="Close the finale">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+  </button>
+</dialog>
+
 <script>
 /* ---------- data: 25 days ---------- */
 const MEATS = [
   {d:1,  name:"Prosciutto di Parma",    region:"Emilia-Romagna", pair:"Lambrusco, cold",      blurb:"Sixty weeks of salt, air and patience from the hills of Parma. Sweet, nutty, and sliced so thin the label shows through it. The flagship, for good reason."},
-  {d:2,  name:"Mortadella",             region:"Bologna",        pair:"Pignoletto frizzante", blurb:"The original bologna, before the world got its hands on it. Silky pink, studded with pistachio, perfumed with myrtle. Rome was already making a version of it."},
-  {d:3,  name:"Finocchiona",            region:"Tuscany",        pair:"Chianti Classico",     blurb:"A fat Tuscan salame blushed with wild fennel seeds. Legend says a thief masked stolen pork with fennel and accidentally founded a tradition."},
+  {d:2,  name:"Mortadella",             region:"Bologna",        pair:"Pignoletto frizzante", blurb:"The original bologna, before the world got its hands on it. Silky pink, studded with pistachio, perfumed with myrtle. Rome was already making a version of it. Rome took lunch seriously."},
+  {d:3,  name:"Finocchiona",            region:"Tuscany",        pair:"Chianti Classico",     blurb:"A fat Tuscan salame blushed with wild fennel seeds. Legend says a thief masked stolen pork with fennel and accidentally founded a tradition. The thief is forgotten. The fennel stayed."},
   {d:4,  name:"Coppa",                  region:"Piacenza",       pair:"Barbera",              blurb:"The neck of the pig, dry-cured in its own casing. Marble like a cathedral floor. In America they call it capicola; in the Sopranos, gabagool."},
   {d:5,  name:"Bresaola",               region:"Valtellina",     pair:"Sforzato di Valtellina", blurb:"Beef, air-dried in the Alps for months until it turns the color of garnets. Lean, faintly sweet, served with lemon and olive oil. The athlete of the case."},
   {d:6,  name:"Pancetta",               region:"Emilia",         pair:"Sangiovese",           blurb:"Pork belly, rolled with pepper and cured until firm. Rarely the star, always the foundation. Every carbonara ever loved owes it a debt."},
@@ -391,7 +526,7 @@ const MEATS = [
   {d:9,  name:"Soppressata di Calabria",region:"Calabria",       pair:"Ciro rosso",           blurb:"Coarsely ground, pressed under weights, kissed with peperoncino. Rustic and proud. Its name literally means suppressed, which is also its fate on any board."},
   {d:10, name:"Culatello di Zibello",   region:"Emilia",         pair:"Fortana dei Colli",    blurb:"The heart of the prosciutto, cured in fog along the Po. Wrapped in pig's bladder, aged in damp cellars, limited by law and by humidity. The king, and priced like it."},
   {d:11, name:"Speck Alto Adige",       region:"Alto Adige",     pair:"Gewurztraminer",       blurb:"Half Italian, half Austrian, all smoke. Cold-smoked over beech and juniper, then mountain-cured. Smells like a pine forest that decided to feed you."},
-  {d:12, name:"Lardo di Colonnata",     region:"Tuscany",        pair:"Vernaccia",            blurb:"Back fat cured in marble basins with rosemary, sage and sea salt for six months. Served in translucent ribbons over warm bread. Metaphorically, a fighter jet."},
+  {d:12, name:"Lardo di Colonnata",     region:"Tuscany",        pair:"Vernaccia",            blurb:"Back fat cured in marble basins with rosemary, sage and sea salt for six months. Served in translucent ribbons over warm bread. It disappears before you can reconsider."},
   {d:13, name:"Porchetta",              region:"Lazio",          pair:"Castelli Romani",      blurb:"A whole pig, deboned, stuffed with garlic and wild fennel, roasted for hours over wood. Sold from white vans across Italy. Technically fresh, spiritually cured."},
   {d:14, name:"Salame Felino",          region:"Emilia",         pair:"Malvasia",             blurb:"From the village of Felino, in the hills outside Parma, where the salame has its own museum in a castle. Delicate, sweet, short-aged. The gentle entry point for anyone new to the whole enterprise."},
   {d:15, name:"Cotechino",              region:"Modena",         pair:"Lambrusco Grasparossa", blurb:"A fresh, spiced pork sausage that must be cooked, saved in Italy for New Year's Eve with lentils. Today it appears on this calendar purely by ambition."},
@@ -453,11 +588,26 @@ function art(meat, decorative){
   return `<img src="illustrations/${dir}/salami-${PHOTOS[meat.d]}.jpg" alt="${alt}" decoding="async">`;
 }
 
-/* ---------- doors ---------- */
-const doorsEl = document.getElementById("doors");
-const cardEl  = document.getElementById("detailCard");
-const phEl    = document.getElementById("placeholder");
-const countEl = document.getElementById("openCount");
+/* ---------- date state ----------
+   Doors open any day of the year; the date only decides which door is today.
+   - before Dec 1: no today door, hero points at the next unopened door
+   - Dec 1-25: today's door gets the Oggi tag and aria-current="date"
+   - after Dec 25: no today door, hero points at the next unopened door or finale */
+const now = new Date();
+const inDecember = now.getMonth() === 11;
+const season = inDecember && now.getDate() <= 25 ? "advent" : inDecember ? "after" : "before";
+const today = season === "advent" ? now.getDate() : null;
+document.body.dataset.season = season;
+
+/* ---------- state ---------- */
+const doorsEl    = document.getElementById("doors");
+const cardEl     = document.getElementById("detailCard");
+const phEl       = document.getElementById("placeholder");
+const countEl    = document.getElementById("openCount");
+const todayBtn   = document.getElementById("todayBtn");
+const finaleEl   = document.getElementById("finale");
+const finaleWall = document.getElementById("finaleWall");
+
 /* Storage can be blocked (private mode, strict settings) or hold junk; the calendar must still render. */
 let opened = new Set();
 try {
@@ -466,59 +616,126 @@ try {
 } catch(e) { /* start fresh */ }
 let active = null;
 
-/* today's door during Advent (Dec 1-25, local time); null otherwise */
-const now = new Date();
-const today = now.getMonth()===11 && now.getDate()<=25 ? now.getDate() : null;
+function doorBtn(d){ return doorsEl.querySelector(`.door[data-day="${d}"]`); }
+
+function doorLabel(meat){
+  const todayPart = meat.d === today ? ", today" : "";
+  return opened.has(meat.d)
+    ? `Door ${meat.d}${todayPart}: ${meat.name}`
+    : `Door ${meat.d}${todayPart}, not yet opened`;
+}
+
+function persist(){
+  try { localStorage.setItem("salami-xmas-2026", JSON.stringify([...opened])); } catch(e) { /* session-only */ }
+}
+
+function firstUnopened(){
+  return MEATS.find(m => !opened.has(m.d)) || null;
+}
+
+/* The finale wall: all 24 other portraits around La Grande Tagliere at 2x2. */
+function buildFinaleWall(){
+  if(!finaleWall || finaleWall.childElementCount) return;
+  const parts = [`<img class="hero-print" src="illustrations/detail/salami-${PHOTOS[25]}.jpg" width="768" height="768" alt="" loading="lazy" decoding="async">`];
+  for(let d = 1; d < 25; d++){
+    parts.push(`<img src="illustrations/thumbs/salami-${PHOTOS[d]}.jpg" width="320" height="320" alt="" loading="lazy" decoding="async">`);
+  }
+  finaleWall.innerHTML = parts.join("");
+}
 
 MEATS.forEach(meat=>{
   const b = document.createElement("button");
+  b.type = "button";
   b.className = "door" + (meat.d===25 ? " christmas":"") + (meat.d===today ? " today":"");
   b.dataset.day = meat.d;
-  b.setAttribute("aria-label", opened.has(meat.d) ? `Door ${meat.d}: ${meat.name}` : `Door ${meat.d}${meat.d===today ? ", today":""}, not yet opened`);
-  b.innerHTML = `<span class="num">${meat.d}</span><span class="meat-mini">${opened.has(meat.d) ? art(meat, true) : ""}</span>`;
-  b.addEventListener("click", ()=>openDoor(meat.d, b));
-  doorsEl.appendChild(b);
+  b.setAttribute("aria-label", doorLabel(meat));
+  if(meat.d === today) b.setAttribute("aria-current", "date");
+  b.innerHTML = `<span class="num">${meat.d}</span>${meat.d===today ? `<span class="today-tag" aria-hidden="true">Oggi</span>` : ""}<span class="meat-mini">${opened.has(meat.d) ? art(meat, true) : ""}</span>`;
   if(opened.has(meat.d)) b.classList.add("open");
+  b.addEventListener("click", ()=>selectDoor(meat.d, {open:true, source:"door"}));
+  doorsEl.appendChild(b);
 });
 
-function openDoor(d, btn){
+function updateActiveDoor(){
+  doorsEl.querySelectorAll(".door").forEach(b=>{
+    const d = Number(b.dataset.day);
+    const isActive = d === active;
+    b.classList.toggle("active", isActive);
+    if(isActive) b.setAttribute("aria-current", "true");
+    else if(d === today) b.setAttribute("aria-current", "date");
+    else b.removeAttribute("aria-current");
+  });
+}
+
+/* Only an explicit open (door tap, hero action, or the panel's Open button)
+   marks a door opened and persists it. Next, Previous and #door-N links
+   preview a door without flipping the board or counting it. */
+function selectDoor(d, { open = false, source = "door" } = {}){
   const meat = MEATS[d-1];
-  const first = !opened.has(d);
-  opened.add(d);
-  try { localStorage.setItem("salami-xmas-2026", JSON.stringify([...opened])); } catch(e) { /* session-only */ }
-  const mini = btn.querySelector(".meat-mini");
-  if(!mini.firstChild) mini.innerHTML = art(meat, true);
-  btn.classList.add("open");
-  btn.setAttribute("aria-label", `Door ${d}: ${meat.name}`);
-  document.querySelectorAll(".door.active").forEach(x=>x.classList.remove("active"));
-  btn.classList.add("active");
+  if(!meat) return;
+  const btn = doorBtn(d);
+  const wasNew = open && !opened.has(d);
+  if(wasNew){
+    opened.add(d);
+    persist();
+    const mini = btn.querySelector(".meat-mini");
+    if(!mini.firstChild) mini.innerHTML = art(meat, true);
+    btn.classList.add("open");
+  }
+  btn.setAttribute("aria-label", doorLabel(meat));
   active = d;
+  updateActiveDoor();
   try { history.replaceState(null, "", `#door-${d}`); } catch(e) { /* some file:// contexts refuse */ }
   countEl.textContent = opened.size;
   phEl.style.display = "none";
+  renderCard(meat, wasNew);
+  updateHero();
+
+  if(wasNew && opened.size === 25){
+    if(detailEl.classList.contains("sheet-open")) closeSheet(false);
+    openFinale(btn);
+    return;
+  }
+
+  if(sheetMQ.matches){
+    if(!detailEl.classList.contains("sheet-open")) showSheet(btn);
+    else {
+      detailEl.scrollTop = 0;
+      focusCardHeading();
+    }
+  } else if(source === "panel"){
+    focusCardHeading();
+  }
+}
+
+function focusCardHeading(){
+  const h = cardEl.querySelector("h3");
+  if(h) h.focus({preventScroll:true});
+}
+
+function renderCard(meat, justOpened){
+  const d = meat.d;
+  const isOpen = opened.has(d);
+  const state = justOpened ? " &middot; freshly opened" : (!isOpen ? " &middot; not yet opened" : "");
   cardEl.classList.remove("show");
   void cardEl.offsetWidth; /* restart reveal */
   cardEl.innerHTML = `
-    <span class="day">Door ${d} of 25${d===25 ? " &middot; Natale" : ""}${first ? " &middot; freshly opened" : ""}</span>
+    <span class="day">Door ${d} of 25${d===25 ? " &middot; Natale" : ""}${state}</span>
     <div class="art">${art(meat)}</div>
-    <h3>${meat.name}</h3>
+    <h3 tabindex="-1">${meat.name}</h3>
     <span class="region">${meat.region}</span>
     <p>${meat.blurb}</p>
     <div class="pair"><b>Pair with</b><i>${meat.pair}</i></div>
+    ${!isOpen ? `<div class="share-row"><button class="share-btn" type="button" data-open="${d}">Open door ${d}</button></div>` : ""}
     <div class="share-row">
       <button class="share-btn" type="button" data-share="door">Send this door</button>
       <span class="share-note" role="status"></span>
     </div>
-    ${opened.size===25 ? `<div class="finale">
-      <p>That is all twenty-five. The calendar is empty. The salumeria is not.</p>
-      <div class="share-row"><button class="share-btn" type="button" data-share="calendar">Send the calendar</button><span class="share-note" role="status"></span></div>
-    </div>` : ""}
     <div class="sheet-nav">
       ${d>1 ? `<button type="button" data-step="-1">Previous</button>` : ""}
       ${d<25 ? `<button type="button" data-step="1">Next</button>` : ""}
     </div>`;
   cardEl.classList.add("show");
-  if(sheetMQ.matches) showSheet(btn);
 }
 
 /* ---------- mobile bottom sheet ---------- */
@@ -528,92 +745,242 @@ const backdropEl = document.getElementById("sheetBackdrop");
 const closeEl    = document.getElementById("sheetClose");
 let sheetOrigin  = null; /* door to return focus to on close */
 
+/* Page regions behind the modal sheet; inert keeps them out of pointer and a11y reach. */
+const inertRegions = [
+  document.querySelector("header"),
+  document.querySelector(".hero"),
+  document.querySelector(".cal-head"),
+  doorsEl,
+  document.querySelector(".fineprint"),
+  document.querySelector("footer")
+].filter(Boolean);
+
 /* Open the detail panel as a modal sheet and move focus into it. */
 function showSheet(btn){
   sheetOrigin = btn;
   detailEl.classList.add("sheet-open");
   backdropEl.classList.add("show");
-  document.body.classList.add("sheet-lock");
+  document.body.classList.add("scroll-lock");
+  inertRegions.forEach(el=>{ el.inert = true; });
   detailEl.setAttribute("role","dialog");
   detailEl.setAttribute("aria-modal","true");
   detailEl.removeAttribute("aria-live"); /* focus move announces it instead */
   const h = cardEl.querySelector("h3");
-  detailEl.setAttribute("aria-label", h.textContent);
-  h.tabIndex = -1;
-  h.focus({preventScroll:true});
+  if(h){
+    detailEl.setAttribute("aria-label", h.textContent);
+    h.tabIndex = -1;
+    h.focus({preventScroll:true});
+  }
   detailEl.scrollTop = 0;
 }
 
-function closeSheet(){
+function closeSheet(restoreFocus = true){
   if(!detailEl.classList.contains("sheet-open")) return;
   detailEl.classList.remove("sheet-open");
   backdropEl.classList.remove("show");
-  document.body.classList.remove("sheet-lock");
+  document.body.classList.remove("scroll-lock");
+  inertRegions.forEach(el=>{ el.inert = false; });
   detailEl.removeAttribute("role");
   detailEl.removeAttribute("aria-modal");
   detailEl.removeAttribute("aria-label");
   detailEl.setAttribute("aria-live","polite");
-  if(sheetOrigin) sheetOrigin.focus();
+  if(restoreFocus && sheetOrigin) sheetOrigin.focus();
 }
 
 /* Share via the native sheet where it exists, otherwise copy the link.
-   noteEl is the status span that confirms the copy (or shows the URL if copying fails). */
-async function shareLink(url, text, noteEl){
-  try{
-    if(navigator.share){ await navigator.share({title:"Salami Christmas", text, url}); return; }
-    await navigator.clipboard.writeText(url);
-    noteEl.textContent = "Link copied.";
-  }catch(err){
-    if(err.name==="AbortError") return; /* user closed the share sheet */
-    noteEl.textContent = url;
+   If copying fails too, keep the link on screen in a selectable field. */
+async function shareLink(url, text, row){
+  const noteEl = row.querySelector(".share-note");
+  const oldFallback = row.querySelector(".share-fallback");
+  if(oldFallback) oldFallback.remove();
+  clearTimeout(row._noteTimer);
+  if(noteEl) noteEl.textContent = "";
+  if(navigator.share){
+    try{
+      await navigator.share({title:"Salami Christmas", text, url});
+      return;
+    }catch(err){
+      if(err && err.name==="AbortError") return; /* user closed the share sheet */
+    }
   }
-  setTimeout(()=>{ noteEl.textContent = ""; }, 3000);
+  try{
+    if(!navigator.clipboard || typeof navigator.clipboard.writeText!=="function") throw new Error("clipboard unavailable");
+    await navigator.clipboard.writeText(url);
+    if(noteEl){
+      noteEl.textContent = "Link copied.";
+      row._noteTimer = setTimeout(()=>{ noteEl.textContent = ""; }, 3000);
+    }
+  }catch(err){
+    showShareFallback(row, url);
+  }
 }
 
-closeEl.addEventListener("click", closeSheet);
-backdropEl.addEventListener("click", closeSheet);
-sheetMQ.addEventListener("change", closeSheet); /* rotate/resize to desktop layout */
-cardEl.addEventListener("click", e=>{
+/* Keep the fallback URL on screen, readable and selectable, until the panel changes. */
+function showShareFallback(row, url){
+  const wrap = document.createElement("div");
+  wrap.className = "share-fallback";
+  const label = document.createElement("span");
+  label.className = "share-fallback-label";
+  label.textContent = "Copy this link";
+  const input = document.createElement("input");
+  input.type = "text";
+  input.readOnly = true;
+  input.value = url;
+  input.setAttribute("aria-label", "Calendar link to copy");
+  input.addEventListener("focus", ()=>input.select());
+  input.addEventListener("click", ()=>input.select());
+  wrap.append(label, input);
+  row.appendChild(wrap);
+  input.focus({preventScroll:true});
+  input.select();
+}
+
+/* ---------- finale ---------- */
+let finaleOrigin = null;
+
+function openFinale(origin){
+  if(!finaleEl) return;
+  finaleOrigin = origin || document.activeElement;
+  buildFinaleWall();
+  if(typeof finaleEl.showModal === "function"){
+    if(!finaleEl.open) finaleEl.showModal();
+  }else{
+    finaleEl.setAttribute("open", "");
+  }
+  document.body.classList.add("scroll-lock");
+  const line = document.getElementById("finaleLine");
+  if(line){
+    line.tabIndex = -1;
+    line.focus({preventScroll:true});
+  }
+}
+
+function settleFinale(){
+  document.body.classList.remove("scroll-lock");
+  if(finaleOrigin && document.contains(finaleOrigin)) finaleOrigin.focus({preventScroll:true});
+}
+
+function closeFinale(){
+  if(!finaleEl) return;
+  if(typeof finaleEl.close === "function" && finaleEl.open) finaleEl.close();
+  else finaleEl.removeAttribute("open");
+  settleFinale();
+}
+
+if(finaleEl){
+  finaleEl.addEventListener("close", settleFinale);
+  finaleEl.addEventListener("cancel", e=>{
+    e.preventDefault();
+    closeFinale();
+  });
+  document.addEventListener("keydown", e=>{
+    if(e.key === "Escape" && finaleEl.open){
+      e.preventDefault();
+      closeFinale();
+    }
+  }, true);
+  finaleEl.addEventListener("click", e=>{
+    if(e.target !== finaleEl) return;
+    const r = finaleEl.getBoundingClientRect();
+    if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeFinale();
+  });
+  const finaleClose = document.getElementById("finaleClose");
+  if(finaleClose) finaleClose.addEventListener("click", closeFinale);
+}
+
+/* ---------- events ---------- */
+closeEl.addEventListener("click", ()=>closeSheet());
+backdropEl.addEventListener("click", ()=>closeSheet());
+sheetMQ.addEventListener("change", ()=>closeSheet()); /* rotate/resize to desktop layout */
+
+document.addEventListener("click", e=>{
   const sh = e.target.closest("[data-share]");
-  if(sh){
-    const base = location.href.split("#")[0];
+  if(!sh) return;
+  const row = sh.closest(".share-row");
+  if(!row) return;
+  const base = location.href.split("#")[0];
+  if(sh.dataset.share==="door" && active){
     const meat = MEATS[active-1];
-    if(sh.dataset.share==="door") shareLink(`${base}#door-${active}`, `Door ${active}: ${meat.name}. ${meat.region}.`, sh.nextElementSibling);
-    else shareLink(base, "Twenty-five doors. Twenty-five Italian lunch meats.", sh.nextElementSibling);
+    shareLink(`${base}#door-${active}`, `Door ${active}: ${meat.name}. ${meat.region}.`, row);
+  }else if(sh.dataset.share==="calendar"){
+    shareLink(base, "Twenty-five doors. Twenty-five Italian lunch meats.", row);
+  }
+});
+
+cardEl.addEventListener("click", e=>{
+  const openBtn = e.target.closest("[data-open]");
+  if(openBtn){
+    selectDoor(Number(openBtn.dataset.open), {open:true, source:"panel"});
     return;
   }
   const step = e.target.closest("[data-step]");
   if(!step) return;
-  const n = active + Number(step.dataset.step);
-  openDoor(n, doorsEl.querySelector(`[data-day="${n}"]`));
+  const dir = Number(step.dataset.step);
+  const n = active + dir;
+  if(n<1 || n>25) return;
+  selectDoor(n, {open:false, source:"nav"});
+  if(!sheetMQ.matches){
+    const nextStep = cardEl.querySelector(`[data-step="${dir}"]`) || cardEl.querySelector(`[data-step="${-dir}"]`);
+    (nextStep || cardEl.querySelector("h3"))?.focus({preventScroll:true});
+  }
 });
+
 document.addEventListener("keydown", e=>{
   if(!detailEl.classList.contains("sheet-open")) return;
   if(e.key==="Escape"){ closeSheet(); return; }
   if(e.key==="Tab"){ /* keep focus inside the modal sheet */
-    const f = [...detailEl.querySelectorAll("button, h3[tabindex]")];
+    const f = [...detailEl.querySelectorAll("button, input, h3[tabindex]")].filter(el=>el.getClientRects().length>0);
+    if(!f.length) return;
     const i = f.indexOf(document.activeElement);
     if(e.shiftKey && i<=0){ e.preventDefault(); f[f.length-1].focus(); }
     else if(!e.shiftKey && i===f.length-1){ e.preventDefault(); f[0].focus(); }
   }
 });
 
-if(opened.size){ countEl.textContent = opened.size; }
+/* ---------- hero action ---------- */
+function updateHero(){
+  const unopened = firstUnopened();
+  if(!unopened){
+    todayBtn.textContent = "See the finale";
+    todayBtn.dataset.action = "finale";
+  }else if(season === "advent" && today != null){
+    todayBtn.textContent = opened.has(today) ? "Revisit today\u2019s door" : "Open today\u2019s door";
+    todayBtn.dataset.action = "today";
+  }else{
+    todayBtn.textContent = `Open door ${unopened.d}`;
+    todayBtn.dataset.action = "next";
+  }
+}
 
-/* hero action: today's door, otherwise the first one not yet opened */
-const todayBtn = document.getElementById("todayBtn");
-const nextDoor = today || [...Array(25).keys()].map(i=>i+1).find(d=>!opened.has(d)) || 1;
-if(!today) todayBtn.textContent = "Open a door";
 todayBtn.addEventListener("click", ()=>{
-  openDoor(nextDoor, doorsEl.querySelector(`[data-day="${nextDoor}"]`));
-  if(!sheetMQ.matches) doorsEl.scrollIntoView({behavior:"smooth", block:"start"});
+  const action = todayBtn.dataset.action;
+  if(action === "finale"){
+    openFinale(todayBtn);
+    return;
+  }
+  const unopened = firstUnopened();
+  const d = action === "today" ? today : (unopened ? unopened.d : null);
+  if(!d) return;
+  selectDoor(d, {open:true, source:"hero"});
+  if(!sheetMQ.matches && !finaleEl.open){
+    const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    doorsEl.scrollIntoView({behavior, block:"start"});
+  }
 });
 
-/* a shared link (#door-8) opens that door; on desktop, bring the calendar into view */
+/* ---------- initial state ---------- */
+countEl.textContent = opened.size;
+updateHero();
+
+/* a shared link (#door-8) previews that door without marking it opened;
+   on mobile it opens the sheet, on desktop the calendar comes into view */
 const shared = location.hash.match(/^#door-(\d{1,2})$/);
-if(shared && shared[1]>=1 && shared[1]<=25){
-  openDoor(+shared[1], doorsEl.querySelector(`[data-day="${+shared[1]}"]`));
-  if(!sheetMQ.matches) doorsEl.scrollIntoView({block:"start"});
+if(shared){
+  const d = Number(shared[1]);
+  if(d>=1 && d<=25){
+    selectDoor(d, {open:false, source:"hash"});
+    if(!sheetMQ.matches) doorsEl.scrollIntoView({block:"start"});
+  }
 }
 </script>
 </body>
