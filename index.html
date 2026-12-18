@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Salami Christmas | The Salumi Advent Calendar</title>
 <meta name="description" content="A free online salumi advent calendar. Twenty-five doors. Twenty-five Italian lunch meats. December 1 through Christmas Day.">
+<meta name="theme-color" content="#F2EBDD">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%239E2B25'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%23F6EFDF'%3ES%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Salami Christmas | The Salumi Advent Calendar">
+<meta property="og:description" content="Twenty-five doors. Twenty-five Italian lunch meats. Open one.">
+<meta property="og:url" content="https://salami-christmas.vercel.app/">
+<meta property="og:image" content="https://salami-christmas.vercel.app/illustrations/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -157,25 +167,72 @@
   .footgrid { padding-top: clamp(48px, 7vh, 80px); padding-bottom: clamp(48px, 7vh, 80px); display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 5vw, 72px); }
   .footgrid h4 { font-family: var(--display); font-weight: 500; font-size: 24px; margin-bottom: 8px; }
   .footgrid .sisters { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
-  .footgrid .sisters a { color: var(--accent-deep); text-decoration: none; border-bottom: 1px solid var(--hairline); width: fit-content; padding-bottom: 1px; }
-  .footgrid .sisters a:hover { border-bottom-color: var(--accent); }
-  .footgrid .sisters a i { font-family: var(--display); font-size: 16px; }
+  .footgrid .sisters span { color: var(--accent-deep); }
+  .footgrid .sisters span i { font-family: var(--display); font-size: 16px; }
   .footgrid .col small { display: block; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
   .footgrid .links { display: flex; gap: 24px; flex-wrap: wrap; }
   .footgrid .links a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--hairline); }
   .footgrid .links a:hover { border-bottom-color: var(--accent); }
   .footnote { border-top: 1px solid var(--hairline); padding-top: 20px; padding-bottom: 28px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
 
+  /* share + finale */
+  .share-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .share-btn {
+    min-height: 44px; padding: 0 18px; border: 1px solid var(--accent); border-radius: 2px;
+    background: var(--accent); color: #F6EFDF; cursor: pointer;
+    font: 600 12px/1 var(--text); letter-spacing: .14em; text-transform: uppercase;
+    transition: background 320ms ease-out;
+  }
+  .share-btn:hover { background: var(--accent-deep); }
+  .share-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .share-note { font-size: 13px; color: var(--muted); }
+  .finale { padding-top: 16px; border-top: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 12px; }
+  .finale p { font-family: var(--display); font-style: italic; font-weight: 300; font-size: 20px; line-height: 1.3; }
+
+  /* bottom-sheet controls: hidden on desktop, where the detail panel is always visible */
+  .sheet-backdrop, .sheet-close, .sheet-nav { display: none; }
+
   @media (max-width: 900px) {
     .hero, .calendar, .editorial, .faq, .footgrid { grid-template-columns: 1fr; }
-    .detail { position: static; min-height: 0; }
+    /* detail becomes a bottom sheet so a door tap is visible wherever the door sits */
+    .detail {
+      position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 60;
+      min-height: 0; max-height: 88dvh; overflow-y: auto; overscroll-behavior: contain;
+      border-radius: 20px 20px 0 0;
+      padding: 28px 20px calc(24px + env(safe-area-inset-bottom));
+      transform: translateY(100%); visibility: hidden;
+      transition: transform 320ms cubic-bezier(.16, 1, .3, 1), visibility 0s linear 320ms;
+    }
+    .detail.sheet-open { transform: none; visibility: visible; transition-delay: 0s; }
+    .detail .placeholder { display: none; }
+    .sheet-backdrop {
+      display: block; position: fixed; inset: 0; z-index: 50; background: rgba(43, 33, 24, .45);
+      opacity: 0; pointer-events: none; transition: opacity 320ms ease-out;
+    }
+    .sheet-backdrop.show { opacity: 1; pointer-events: auto; }
+    body.sheet-lock { overflow: hidden; }
+    .sheet-close {
+      display: grid; place-items: center; position: absolute; top: 8px; right: 8px;
+      width: 44px; height: 44px; border: none; border-radius: 50%; cursor: pointer;
+      background: transparent; color: var(--ink);
+    }
+    .sheet-close:focus-visible, .sheet-nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .detail-card h3:focus { outline: none; }
+    .detail-card .art { width: min(260px, 66%); }
+    .sheet-nav { display: flex; gap: 12px; padding-top: 4px; }
+    .sheet-nav button[data-step="1"] { margin-left: auto; }
+    .sheet-nav button {
+      min-height: 44px; padding: 0 18px; border: 1px solid var(--hairline); border-radius: 2px;
+      background: transparent; color: var(--ink); cursor: pointer;
+      font: 600 12px/1 var(--text); letter-spacing: .14em; text-transform: uppercase;
+    }
     .doors { gap: 10px; }
     .hero-art { max-width: 420px; }
   }
   @media (max-width: 520px) {
     .doors { grid-template-columns: repeat(4, 1fr); }
     .door.christmas { grid-column: span 4; aspect-ratio: 3.2; }
-    .detail { padding: 24px 20px; }
+    .detail { padding: 28px 20px calc(24px + env(safe-area-inset-bottom)); }
   }
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
@@ -217,7 +274,11 @@
 
   <section class="wrap calendar">
     <div class="doors" id="doors" role="grid" aria-label="Salumi advent calendar, December 1 to 25"></div>
+    <div class="sheet-backdrop" id="sheetBackdrop"></div>
     <aside class="detail" id="detail" aria-live="polite">
+      <button class="sheet-close" id="sheetClose" type="button" aria-label="Close">
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+      </button>
       <div class="placeholder" id="placeholder">
         <p class="big">Scegli una porta.</p>
         <p>Tap any door to reveal the day's salume. They stay open. We are not monsters.</p>
@@ -264,17 +325,14 @@
       <h4>More holiday meats</h4>
       <p style="max-width:46ch; color:var(--ink);">The canon expands. A calendar is only the beginning of the charcuterie year.</p>
       <div class="sisters">
-        <a href="#" aria-disabled="true"><i>Prosciutto Easter</i> &mdash; the resurrection, thinly sliced</a>
-        <a href="#" aria-disabled="true"><i>Cotechino Capodanno</i> &mdash; one lentil per wish</a>
-        <a href="#" aria-disabled="true"><i>Baccal&agrave; Fridays</i> &mdash; it is not a lunch meat. It insists.</a>
+        <span><i>Prosciutto Easter</i> &mdash; the resurrection, thinly sliced</span>
+        <span><i>Cotechino Capodanno</i> &mdash; one lentil per wish</span>
+        <span><i>Baccal&agrave; Fridays</i> &mdash; it is not a lunch meat. It insists.</span>
       </div>
     </div>
     <div class="col">
       <small>Salami Christmas</small>
       <div class="links">
-        <a href="#">Contact</a>
-        <a href="#">Legal notice</a>
-        <a href="#">Linktree</a>
         <a href="#calendar">The calendar</a>
       </div>
       <p style="margin-top:20px; font-size:14px; color:var(--muted); max-width:38ch;">No meats were harmed in the making of this calendar. Several were eaten during it.</p>
@@ -413,6 +471,7 @@ function openDoor(d, btn){
   document.querySelectorAll(".door.active").forEach(x=>x.classList.remove("active"));
   btn.classList.add("active");
   active = d;
+  history.replaceState(null, "", `#door-${d}`);
   countEl.textContent = opened.size;
   phEl.style.display = "none";
   cardEl.classList.remove("show");
@@ -423,11 +482,108 @@ function openDoor(d, btn){
     <h3>${meat.name}</h3>
     <span class="region">${meat.region}</span>
     <p>${meat.blurb}</p>
-    <div class="pair"><b>Pair with</b><i>${meat.pair}</i></div>`;
+    <div class="pair"><b>Pair with</b><i>${meat.pair}</i></div>
+    <div class="share-row">
+      <button class="share-btn" type="button" data-share="door">Send this door</button>
+      <span class="share-note" role="status"></span>
+    </div>
+    ${opened.size===25 ? `<div class="finale">
+      <p>That is all twenty-five. The calendar is empty. The salumeria is not.</p>
+      <div class="share-row"><button class="share-btn" type="button" data-share="calendar">Send the calendar</button><span class="share-note" role="status"></span></div>
+    </div>` : ""}
+    <div class="sheet-nav">
+      ${d>1 ? `<button type="button" data-step="-1">Previous</button>` : ""}
+      ${d<25 ? `<button type="button" data-step="1">Next</button>` : ""}
+    </div>`;
   cardEl.classList.add("show");
+  if(sheetMQ.matches) showSheet(btn);
 }
 
+/* ---------- mobile bottom sheet ---------- */
+const sheetMQ    = matchMedia("(max-width: 900px)");
+const detailEl   = document.getElementById("detail");
+const backdropEl = document.getElementById("sheetBackdrop");
+const closeEl    = document.getElementById("sheetClose");
+let sheetOrigin  = null; /* door to return focus to on close */
+
+/* Open the detail panel as a modal sheet and move focus into it. */
+function showSheet(btn){
+  sheetOrigin = btn;
+  detailEl.classList.add("sheet-open");
+  backdropEl.classList.add("show");
+  document.body.classList.add("sheet-lock");
+  detailEl.setAttribute("role","dialog");
+  detailEl.setAttribute("aria-modal","true");
+  detailEl.removeAttribute("aria-live"); /* focus move announces it instead */
+  const h = cardEl.querySelector("h3");
+  detailEl.setAttribute("aria-label", h.textContent);
+  h.tabIndex = -1;
+  h.focus({preventScroll:true});
+  detailEl.scrollTop = 0;
+}
+
+function closeSheet(){
+  if(!detailEl.classList.contains("sheet-open")) return;
+  detailEl.classList.remove("sheet-open");
+  backdropEl.classList.remove("show");
+  document.body.classList.remove("sheet-lock");
+  detailEl.removeAttribute("role");
+  detailEl.removeAttribute("aria-modal");
+  detailEl.removeAttribute("aria-label");
+  detailEl.setAttribute("aria-live","polite");
+  if(sheetOrigin) sheetOrigin.focus();
+}
+
+/* Share via the native sheet where it exists, otherwise copy the link.
+   noteEl is the status span that confirms the copy (or shows the URL if copying fails). */
+async function shareLink(url, text, noteEl){
+  try{
+    if(navigator.share){ await navigator.share({title:"Salami Christmas", text, url}); return; }
+    await navigator.clipboard.writeText(url);
+    noteEl.textContent = "Link copied.";
+  }catch(err){
+    if(err.name==="AbortError") return; /* user closed the share sheet */
+    noteEl.textContent = url;
+  }
+  setTimeout(()=>{ noteEl.textContent = ""; }, 3000);
+}
+
+closeEl.addEventListener("click", closeSheet);
+backdropEl.addEventListener("click", closeSheet);
+sheetMQ.addEventListener("change", closeSheet); /* rotate/resize to desktop layout */
+cardEl.addEventListener("click", e=>{
+  const sh = e.target.closest("[data-share]");
+  if(sh){
+    const base = location.href.split("#")[0];
+    const meat = MEATS[active-1];
+    if(sh.dataset.share==="door") shareLink(`${base}#door-${active}`, `Door ${active}: ${meat.name}. ${meat.region}.`, sh.nextElementSibling);
+    else shareLink(base, "Twenty-five doors. Twenty-five Italian lunch meats.", sh.nextElementSibling);
+    return;
+  }
+  const step = e.target.closest("[data-step]");
+  if(!step) return;
+  const n = active + Number(step.dataset.step);
+  openDoor(n, doorsEl.querySelector(`[data-day="${n}"]`));
+});
+document.addEventListener("keydown", e=>{
+  if(!detailEl.classList.contains("sheet-open")) return;
+  if(e.key==="Escape"){ closeSheet(); return; }
+  if(e.key==="Tab"){ /* keep focus inside the modal sheet */
+    const f = [...detailEl.querySelectorAll("button, h3[tabindex]")];
+    const i = f.indexOf(document.activeElement);
+    if(e.shiftKey && i<=0){ e.preventDefault(); f[f.length-1].focus(); }
+    else if(!e.shiftKey && i===f.length-1){ e.preventDefault(); f[0].focus(); }
+  }
+});
+
 if(opened.size){ countEl.textContent = opened.size; }
+
+/* a shared link (#door-8) opens that door; on desktop, bring the calendar into view */
+const shared = location.hash.match(/^#door-(\d{1,2})$/);
+if(shared && shared[1]>=1 && shared[1]<=25){
+  openDoor(+shared[1], doorsEl.querySelector(`[data-day="${+shared[1]}"]`));
+  if(!sheetMQ.matches) doorsEl.scrollIntoView({block:"start"});
+}
 </script>
 </body>
 </html>
