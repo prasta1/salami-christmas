@@ -25,7 +25,7 @@
     --accent: #9E2B25;
     --accent-deep: #7A1F1B;
     --ink: #2B2118;
-    --muted: #6C6252;
+    --muted: #665C4D;
     --hairline: rgba(46, 42, 37, .12);
     --display: 'Fraunces', 'Times New Roman', serif;
     --text: 'Figtree', 'Helvetica Neue', Arial, sans-serif;
@@ -66,7 +66,7 @@
     font-family: var(--display); font-weight: 500; font-size: 22px; font-style: italic;
     box-shadow: inset 0 0 0 1px rgba(246,239,223,.35);
   }
-  .wordmark .name { font-family: var(--display); font-weight: 500; font-size: 20px; line-height: 1.1; }
+  .wordmark .name { font-family: var(--display); font-weight: 500; font-size: 22px; line-height: 1.1; }
   .wordmark .name small { display: block; font-family: var(--text); font-weight: 600; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
   .headtag {
     font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
@@ -116,7 +116,7 @@
     -webkit-tap-highlight-color: transparent;
   }
   .door .num {
-    font-family: var(--display); font-weight: 500; font-size: clamp(20px, 2.4vw, 30px);
+    font-family: var(--display); font-weight: 500; font-size: clamp(22px, 2.4vw, 30px);
     color: var(--ink); transition: opacity 320ms ease-out;
   }
   .door .num::after {
@@ -126,8 +126,7 @@
   .door:hover .num::after, .door:focus-visible .num::after { opacity: 1; }
   .door .meat-mini { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transform: rotateY(90deg); transition: opacity 320ms ease-out, transform 320ms ease-out; pointer-events: none; }
   .door .meat-mini svg { width: 68%; height: 68%; }
-  .door .meat-mini img { width: 84%; height: 84%; object-fit: cover; border-radius: 8px; box-shadow: 0 2px 10px rgba(43,33,24,.25); }
-  .door .meat-mini::after { content: attr(data-name); position: absolute; bottom: 9%; left: 0; right: 0; text-align: center; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep); }
+  .door .meat-mini img { width: 84%; height: 84%; object-fit: cover; border-radius: 12px; box-shadow: 0 2px 10px rgba(43,33,24,.25); }
   .door.open { background: #F6F0E2; }
   .door.open .num { opacity: 0; }
   .door.open .meat-mini { opacity: 1; transform: rotateY(0deg); }
@@ -143,7 +142,7 @@
   .detail-card.show { display: flex; animation: rise 320ms ease-out; }
   @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
   .detail-card .day { font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
-  .detail-card .art { align-self: center; width: min(240px, 70%); margin: 8px 0; }
+  .detail-card .art { align-self: center; width: min(380px, 100%); margin: 8px 0; }
   .detail-card .art svg { width: 100%; height: auto; display: block; }
   .detail-card .art img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 12px; box-shadow: 0 6px 24px rgba(43,33,24,.28); }
   .detail-card h3 { font-family: var(--display); font-weight: 500; font-size: 30px; line-height: 1.1; }
@@ -158,7 +157,7 @@
   .fineprint summary {
     display: flex; align-items: center; justify-content: space-between; gap: 24px;
     min-height: 44px; padding: 32px 0; cursor: pointer; list-style: none;
-    font-family: var(--display); font-weight: 300; font-size: 28px; line-height: 1.1;
+    font-family: var(--display); font-weight: 300; font-size: 30px; line-height: 1.1;
   }
   .fineprint summary::-webkit-details-marker { display: none; }
   .fineprint summary em { font-style: italic; font-weight: 500; }
@@ -212,7 +211,7 @@
   .share-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .share-note { font-size: 13px; color: var(--muted); }
   .finale { padding-top: 16px; border-top: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 12px; }
-  .finale p { font-family: var(--display); font-style: italic; font-weight: 300; font-size: 20px; line-height: 1.3; }
+  .finale p { font-family: var(--display); font-style: italic; font-weight: 300; font-size: 22px; line-height: 1.3; }
 
   /* bottom-sheet controls: hidden on desktop, where the detail panel is always visible */
   .sheet-backdrop, .sheet-close, .sheet-nav { display: none; }
@@ -257,7 +256,7 @@
   @media (max-width: 520px) {
     .doors { grid-template-columns: repeat(4, 1fr); }
     .door.christmas { grid-column: span 4; aspect-ratio: 3.2; }
-    .door.christmas .num { font-size: 34px; }
+    .door.christmas .num { font-size: 30px; }
     .detail { padding: 28px 20px calc(24px + env(safe-area-inset-bottom)); }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -292,9 +291,9 @@
       </div>
     </div>
     <figure class="hero-art">
-      <img class="print p-a" src="illustrations/thumbs/salami-08-nduja.jpg" width="480" height="480" alt="'Nduja as a furious orange wrestler in a ring, brandishing a wooden spoon">
-      <img class="print p-b" src="illustrations/thumbs/salami-01-prosciutto-parma.jpg" width="480" height="480" alt="A prosciutto in a gold crown and red velvet cape, smiling serenely">
-      <img class="print p-c" src="illustrations/thumbs/salami-05-bresaola.jpg" width="480" height="480" alt="A slice of bresaola shaped like a Roman bust, laurel-crowned, beside a lemon wedge">
+      <img class="print p-a" src="illustrations/detail/salami-08-nduja.jpg" width="480" height="480" alt="'Nduja as a furious orange wrestler in a ring, brandishing a wooden spoon">
+      <img class="print p-b" src="illustrations/detail/salami-01-prosciutto-parma.jpg" width="480" height="480" alt="A prosciutto in a gold crown and red velvet cape, smiling serenely">
+      <img class="print p-c" src="illustrations/detail/salami-05-bresaola.jpg" width="480" height="480" alt="A slice of bresaola shaped like a Roman bust, laurel-crowned, beside a lemon wedge">
     </figure>
   </section>
 
@@ -382,7 +381,7 @@
 /* ---------- data: 25 days ---------- */
 const MEATS = [
   {d:1,  name:"Prosciutto di Parma",    region:"Emilia-Romagna", pair:"Lambrusco, cold",      blurb:"Sixty weeks of salt, air and patience from the hills of Parma. Sweet, nutty, and sliced so thin the label shows through it. The flagship, for good reason."},
-  {d:2,  name:"Mortadella",             region:"Bologna",        pair:"Pignoletto frizzante", blurb:"The original bologna, before the world got its hands on it. Silky pink, studded with pistachio, perfumed with myrtle. Romans once paid rent with it."},
+  {d:2,  name:"Mortadella",             region:"Bologna",        pair:"Pignoletto frizzante", blurb:"The original bologna, before the world got its hands on it. Silky pink, studded with pistachio, perfumed with myrtle. Rome was already making a version of it."},
   {d:3,  name:"Finocchiona",            region:"Tuscany",        pair:"Chianti Classico",     blurb:"A fat Tuscan salame blushed with wild fennel seeds. Legend says a thief masked stolen pork with fennel and accidentally founded a tradition."},
   {d:4,  name:"Coppa",                  region:"Piacenza",       pair:"Barbera",              blurb:"The neck of the pig, dry-cured in its own casing. Marble like a cathedral floor. In America they call it capicola; in the Sopranos, gabagool."},
   {d:5,  name:"Bresaola",               region:"Valtellina",     pair:"Sforzato di Valtellina", blurb:"Beef, air-dried in the Alps for months until it turns the color of garnets. Lean, faintly sweet, served with lemon and olive oil. The athlete of the case."},
@@ -394,14 +393,14 @@ const MEATS = [
   {d:11, name:"Speck Alto Adige",       region:"Alto Adige",     pair:"Gewurztraminer",       blurb:"Half Italian, half Austrian, all smoke. Cold-smoked over beech and juniper, then mountain-cured. Smells like a pine forest that decided to feed you."},
   {d:12, name:"Lardo di Colonnata",     region:"Tuscany",        pair:"Vernaccia",            blurb:"Back fat cured in marble basins with rosemary, sage and sea salt for six months. Served in translucent ribbons over warm bread. Metaphorically, a fighter jet."},
   {d:13, name:"Porchetta",              region:"Lazio",          pair:"Castelli Romani",      blurb:"A whole pig, deboned, stuffed with garlic and wild fennel, roasted for hours over wood. Sold from white vans across Italy. Technically fresh, spiritually cured."},
-  {d:14, name:"Salame Felino",          region:"Emilia",         pair:"Malvasia",             blurb:"From the village of Felino, where Bologna sends its beef. Delicate, sweet, short-aged. The gentle entry point for anyone new to the whole enterprise."},
+  {d:14, name:"Salame Felino",          region:"Emilia",         pair:"Malvasia",             blurb:"From the village of Felino, in the hills outside Parma, where the salame has its own museum in a castle. Delicate, sweet, short-aged. The gentle entry point for anyone new to the whole enterprise."},
   {d:15, name:"Cotechino",              region:"Modena",         pair:"Lambrusco Grasparossa", blurb:"A fresh, spiced pork sausage that must be cooked, saved in Italy for New Year's Eve with lentils. Today it appears on this calendar purely by ambition."},
   {d:16, name:"Ventricina",             region:"Abruzzo",        pair:"Montepulciano d'Abruzzo", blurb:"A peasant salame packed with sweet peppers, black pepper and sometimes orange peel. Loud in flavor and appearance. Abruzzo on a slice."},
   {d:17, name:"Capocollo",              region:"Calabria",       pair:"Aglianico",            blurb:"The choice cut between head and shoulder, dry-cured with paprika and wild herbs. Silky, aromatic, and the cut that keeps charcutiers humble."},
   {d:18, name:"Prosciutto di San Daniele",region:"Friuli",       pair:"Ribolla Gialla",       blurb:"Cured where the Adriatic breeze meets Alpine air, legs left longer, aged with the bone in. Fruitier and darker than Parma. The friendly rivalry is real."},
   {d:19, name:"Spianata Calabra",       region:"Calabria",       pair:"Melissa",              blurb:"Pressed flat under weights, thick-cut, laced with peperoncino and fennel. The grid pattern on its face is the press talking. Cut it thick or not at all."},
   {d:20, name:"Mocetta",                region:"Valle d'Aosta",  pair:"Petit Rouge",          blurb:"Alpine beef or ibex, dried high above the fog line until rock-hard, then shaved into gossamer. Mountain air is the other ingredient. There is no substitute for it."},
-  {d:21, name:"Ciauscolo",              region:"Le Marche",      pair:"Verdicchio",           blurb:"A soft, spreadable salame from the Marche hills, whipped with white wine and garlic. Technically a salame, practically a pate. Purple when fresh, honest always."},
+  {d:21, name:"Ciauscolo",              region:"Le Marche",      pair:"Verdicchio",           blurb:"A soft, spreadable salame from the Marche hills, whipped with white wine and garlic. Technically a salame, practically a pate. Lightly smoked, spread rather than sliced, honest always."},
   {d:22, name:"Salame d'oca",           region:"Piedmont",       pair:"Barbaresco",           blurb:"Goose salami, once the pride of the Monferrato, nearly lost to time. Fatty, delicate, faintly sweet. The rarest door in the calendar."},
   {d:23, name:"Ciccioli",               region:"Emilia-Romagna", pair:"Sangiovese di Romagna", blurb:"Pork scraps pressed with fat into dense little discs of everything the pig had left to give. Peasant food elevated by honesty. Crack one like biscotti."},
   {d:24, name:"Zampone",                region:"Modena",         pair:"Lambrusco, obviously",  blurb:"The cotechino's big brother: spiced sausage stuffed into a pig's trotter and slow-cooked for hours. Christmas Eve's loud uncle. Served with lentils and warnings."},
@@ -450,7 +449,8 @@ const ALT = {
    the door button's aria-label already names the salume; the detail panel carries the full description. */
 function art(meat, decorative){
   const alt = decorative ? "" : ALT[meat.d];
-  return `<img src="illustrations/thumbs/salami-${PHOTOS[meat.d]}.jpg" alt="${alt}" decoding="async">`;
+  const dir = decorative ? "thumbs" : "detail"; /* thumbs 320px for doors, 768px for the panel */
+  return `<img src="illustrations/${dir}/salami-${PHOTOS[meat.d]}.jpg" alt="${alt}" decoding="async">`;
 }
 
 /* ---------- doors ---------- */
@@ -475,7 +475,7 @@ MEATS.forEach(meat=>{
   b.className = "door" + (meat.d===25 ? " christmas":"") + (meat.d===today ? " today":"");
   b.dataset.day = meat.d;
   b.setAttribute("aria-label", opened.has(meat.d) ? `Door ${meat.d}: ${meat.name}` : `Door ${meat.d}${meat.d===today ? ", today":""}, not yet opened`);
-  b.innerHTML = `<span class="num">${meat.d}</span><span class="meat-mini" data-name="${meat.name}">${opened.has(meat.d) ? art(meat, true) : ""}</span>`;
+  b.innerHTML = `<span class="num">${meat.d}</span><span class="meat-mini">${opened.has(meat.d) ? art(meat, true) : ""}</span>`;
   b.addEventListener("click", ()=>openDoor(meat.d, b));
   doorsEl.appendChild(b);
   if(opened.has(meat.d)) b.classList.add("open");

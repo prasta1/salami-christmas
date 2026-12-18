@@ -10,7 +10,8 @@ colors:
   door-open: "#F6F0E2"
   seal-text: "#F6EFDF"
   espresso-ink: "#2B2118"
-  muted-bark: "#6C6252"
+  muted-bark: "#665C4D"
+  hairline: "rgba(46, 42, 37, 0.12)"
 typography:
   display:
     fontFamily: "Fraunces, 'Times New Roman', serif"
@@ -36,6 +37,35 @@ typography:
   label:
     fontFamily: "Figtree, 'Helvetica Neue', Arial, sans-serif"
     fontSize: "12px"
+    fontWeight: 600
+    letterSpacing: "0.18em"
+  title-medium:
+    fontFamily: "Fraunces, 'Times New Roman', serif"
+    fontSize: "24px"
+    fontWeight: 500
+  title-small:
+    fontFamily: "Fraunces, 'Times New Roman', serif"
+    fontSize: "22px"
+    fontWeight: 500
+  lede:
+    fontFamily: "Figtree, 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "17px"
+    lineHeight: 1.6
+  body-small:
+    fontFamily: "Figtree, 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "15px"
+    lineHeight: 1.6
+  caption:
+    fontFamily: "Figtree, 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "14px"
+  label-medium:
+    fontFamily: "Figtree, 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "13px"
+    fontWeight: 600
+    letterSpacing: "0.14em"
+  label-small:
+    fontFamily: "Figtree, 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "11px"
     fontWeight: 600
     letterSpacing: "0.18em"
 rounded:
@@ -106,7 +136,7 @@ A warm, low-saturation paper palette with a single deep red accent.
 - **Open Door Cream** (#F6F0E2): opened door and detail panel, a step lighter than the page so opened things feel lit.
 - **Seal Cream** (#F6EFDF): text on the red seal.
 - **Espresso Ink** (#2B2118): body and headings.
-- **Muted Bark** (#6C6252): secondary labels, captions, counts.
+- **Muted Bark** (#665C4D): secondary labels, captions, counts.
 - Hairlines are Espresso at 12% opacity.
 
 ### Named Rules
@@ -122,9 +152,9 @@ A warm, low-saturation paper palette with a single deep red accent.
 ### Hierarchy
 - **Display** (300, clamp(2.6rem, 6vw, 5.5rem), 1.02): hero headline; one key word in italic 500 oxblood.
 - **Headline** (300, 38px, 1.1): section titles; italic 500 emphasis.
-- **Title** (500, 30px, 1.1): salume name in the detail panel; FAQ questions at 22px.
-- **Body** (400, 16px, 1.6): copy at 15-17px; max line length 52-62ch.
-- **Label** (600, 11-13px, +0.12 to +0.18em, uppercase): kickers, regions, counts, pairing headings.
+- **Title** (500, 30px, 1.1): salume name in the detail panel; FAQ questions and the wordmark at 22px.
+- **Body** (400, 16px, 1.6): copy at 15-17px (lede 17px, panel text 15px, captions 14px); max line length 52-62ch.
+- **Label** (600, 11-13px, +0.12 to +0.18em, uppercase): regions, counts, pairing headings, the wordmark sub-label.
 
 ### Named Rules
 **The Italic Wink Rule.** Italic Fraunces at weight 500 is the only emphasis in headings, one word per heading.
@@ -153,7 +183,7 @@ Soft, tactile corners on the interactive objects (20px doors and panel, 12px ima
 
 ### Doors
 - **Closed:** Closed Door Tan, 20px radius, 1px inset outline, serif number centered; hover or focus reveals a short oxblood underline tick.
-- **Open:** Open Door Cream with the illustration (84%) and an uppercase caption in Deep Oxblood; flips in via rotateY over 320ms ease-out.
+- **Open:** Open Door Cream with the illustration (84%, 12px radius); flips in via rotateY over 320ms ease-out. The name lives in the button's accessible label and the detail panel, not on the door.
 - **Active:** 2px oxblood inset ring. Focus-visible adds a 2px oxblood outline with 3px offset.
 - **Christmas door:** spans two columns, wider aspect ratio.
 

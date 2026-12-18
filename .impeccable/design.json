@@ -4,26 +4,70 @@
   "title": "Design System: Salami Christmas",
   "extensions": {
     "colorMeta": {
-      "oxblood": { "role": "primary", "displayName": "Oxblood Stamp", "canonical": "#9E2B25" },
-      "oxblood-deep": { "role": "primary", "displayName": "Deep Oxblood", "canonical": "#7A1F1B" },
-      "parchment": { "role": "neutral", "displayName": "Parchment", "canonical": "#F2EBDD" },
-      "espresso-ink": { "role": "neutral", "displayName": "Espresso Ink", "canonical": "#2B2118" }
+      "oxblood": {
+        "role": "primary",
+        "displayName": "Oxblood Stamp",
+        "canonical": "#9E2B25"
+      },
+      "oxblood-deep": {
+        "role": "primary",
+        "displayName": "Deep Oxblood",
+        "canonical": "#7A1F1B"
+      },
+      "parchment": {
+        "role": "neutral",
+        "displayName": "Parchment",
+        "canonical": "#F2EBDD"
+      },
+      "espresso-ink": {
+        "role": "neutral",
+        "displayName": "Espresso Ink",
+        "canonical": "#2B2118"
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Hero headline." },
-      "label": { "displayName": "Label", "purpose": "Uppercase kickers, regions, counts." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase kickers, regions, counts."
+      }
     },
     "shadows": [
-      { "name": "illustration-lift", "value": "0 6px 24px rgba(43,33,24,.28)", "purpose": "Detail-panel illustration." },
-      { "name": "mini-lift", "value": "0 2px 10px rgba(43,33,24,.25)", "purpose": "Illustration on an opened door." },
-      { "name": "door-outline", "value": "inset 0 0 0 1px rgba(46,42,37,.22)", "purpose": "Closed door edge." }
+      {
+        "name": "illustration-lift",
+        "value": "0 6px 24px rgba(43,33,24,.28)",
+        "purpose": "Detail-panel illustration."
+      },
+      {
+        "name": "mini-lift",
+        "value": "0 2px 10px rgba(43,33,24,.25)",
+        "purpose": "Illustration on an opened door."
+      },
+      {
+        "name": "door-outline",
+        "value": "inset 0 0 0 1px rgba(46,42,37,.22)",
+        "purpose": "Closed door edge."
+      }
     ],
     "motion": [
-      { "name": "door-flip", "value": "320ms ease-out", "purpose": "Door open/close, panel rise." }
+      {
+        "name": "door-flip",
+        "value": "320ms ease-out",
+        "purpose": "Door open/close, panel rise."
+      }
     ],
     "breakpoints": [
-      { "name": "tablet", "value": "900px" },
-      { "name": "phone", "value": "520px" }
+      {
+        "name": "tablet",
+        "value": "900px"
+      },
+      {
+        "name": "phone",
+        "value": "520px"
+      }
     ]
   },
   "components": [
@@ -39,9 +83,9 @@
       "name": "Open Door",
       "kind": "custom",
       "refersTo": "door-open",
-      "description": "Opened door with caption; the active state adds an oxblood ring.",
-      "html": "<div class=\"ds-open\"><span class=\"ds-cap\">Coppa</span></div>",
-      "css": ".ds-open{width:96px;aspect-ratio:1;background:#F6F0E2;border-radius:20px;box-shadow:inset 0 0 0 2px #9E2B25;display:grid;place-items:end center;padding-bottom:9px}.ds-cap{font:600 11px Figtree,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#7A1F1B}"
+      "description": "Opened door; the active state adds an oxblood ring.",
+      "html": "<div class=\"ds-open\"></div>",
+      "css": ".ds-open{width:96px;aspect-ratio:1;background:#F6F0E2;border-radius:20px;box-shadow:inset 0 0 0 2px #9E2B25}"
     },
     {
       "name": "Seal",
@@ -57,7 +101,7 @@
       "refersTo": "header-tag",
       "description": "Uppercase hairline-bordered label.",
       "html": "<span class=\"ds-tag\">Dec 1 – 25</span>",
-      "css": ".ds-tag{font:600 12px Figtree,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6C6252;border:1px solid rgba(46,42,37,.12);border-radius:2px;padding:8px 14px}"
+      "css": ".ds-tag{font:600 12px Figtree,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#665C4D;border:1px solid rgba(46,42,37,.12);border-radius:2px;padding:8px 14px}"
     }
   ],
   "narrative": {
@@ -71,9 +115,21 @@
       "Rounded tactile doors that flip open (rotateY) to reveal illustrations"
     ],
     "rules": [
-      { "name": "The One Stamp Rule", "body": "Oxblood is the only chromatic color. It marks things and never fills large surfaces.", "section": "colors" },
-      { "name": "The Italic Wink Rule", "body": "Italic Fraunces at weight 500 is the only emphasis in headings, one word per heading.", "section": "typography" },
-      { "name": "The Paper-Not-Glass Rule", "body": "No blur, no gradient surfaces, no glow. Only the grain overlay adds texture.", "section": "elevation" }
+      {
+        "name": "The One Stamp Rule",
+        "body": "Oxblood is the only chromatic color. It marks things and never fills large surfaces.",
+        "section": "colors"
+      },
+      {
+        "name": "The Italic Wink Rule",
+        "body": "Italic Fraunces at weight 500 is the only emphasis in headings, one word per heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper-Not-Glass Rule",
+        "body": "No blur, no gradient surfaces, no glow. Only the grain overlay adds texture.",
+        "section": "elevation"
+      }
     ],
     "dos": [
       "Do keep oxblood to one accent per view (seal, emphasized word, active state).",
