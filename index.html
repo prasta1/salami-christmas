@@ -190,7 +190,7 @@
   /* ---------- footer ---------- */
   footer { border-top: 1px solid var(--hairline); background: var(--surface); }
   .footgrid { padding-top: clamp(48px, 7vh, 80px); padding-bottom: clamp(48px, 7vh, 80px); display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 5vw, 72px); }
-  .footgrid h4 { font-family: var(--display); font-weight: 500; font-size: 24px; margin-bottom: 8px; }
+  .footgrid h2 { font-family: var(--display); font-weight: 500; font-size: 24px; margin-bottom: 8px; }
   .footgrid .sisters { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
   .footgrid .sisters span { color: var(--accent-deep); }
   .footgrid .sisters span i { font-family: var(--display); font-size: 16px; }
@@ -304,7 +304,7 @@
   </div>
 
   <section class="wrap calendar">
-    <div class="doors" id="doors" role="grid" aria-label="Salumi advent calendar, December 1 to 25"></div>
+    <div class="doors" id="doors" aria-label="Salumi advent calendar, December 1 to 25"></div>
     <div class="sheet-backdrop" id="sheetBackdrop"></div>
     <aside class="detail" id="detail" aria-live="polite">
       <button class="sheet-close" id="sheetClose" type="button" aria-label="Close">
@@ -356,7 +356,7 @@
 <footer>
   <div class="wrap footgrid">
     <div>
-      <h4>More holiday meats</h4>
+      <h2>More holiday meats</h2>
       <p style="max-width:46ch; color:var(--ink);">The canon expands. A calendar is only the beginning of the charcuterie year.</p>
       <div class="sisters">
         <span><i>Prosciutto Easter</i> &mdash; the resurrection, thinly sliced</span>
@@ -408,22 +408,6 @@ const MEATS = [
   {d:25, name:"La Grande Tagliere",     region:"All of Italy",   pair:"Everything open",       blurb:"Christmas Day. The grand board: everything above, at once, sliced and fanned across a table long enough for the whole family. No door after this one. This was the point."}
 ];
 
-/* ---------- bespoke SVG salumi illustrations ---------- */
-const C = { red:"#9E2B25", deep:"#7A1F1B", fat:"#F2EBDD", pink:"#D89A8B", pinkD:"#C67F70", skin:"#E8B79A", ink:"#2B2118", board:"#C9A46B", boardD:"#B08A50", paper:"#F6F0E2", green:"#5B6B4A" };
-
-const ILLUSTRATIONS = {
-  prosciutto: (c1,c2)=>`<path d="M28 62 C60 18 150 10 196 34 C224 50 222 78 196 88 C150 108 70 104 40 84 C28 76 24 70 28 62Z" fill="${c1}"/><path d="M28 62 C60 18 150 10 196 34" fill="none" stroke="${c2}" stroke-width="7" stroke-linecap="round"/><path d="M44 74 C80 52 160 46 190 56" stroke="${c2}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".55"/><ellipse cx="86" cy="64" rx="12" ry="5" fill="${C.fat}" opacity=".8" transform="rotate(-12 86 64)"/><ellipse cx="140" cy="58" rx="9" ry="4" fill="${C.fat}" opacity=".7" transform="rotate(-8 140 58)"/>`,
-  roundSlice: (c1,c2,dots)=>`<circle cx="112" cy="60" r="46" fill="${c1}"/><circle cx="112" cy="60" r="46" fill="none" stroke="${c2}" stroke-width="5"/><circle cx="112" cy="60" r="34" fill="none" stroke="${c2}" stroke-width="2" opacity=".5"/>${dots}`,
-  dots: (seed,n,color)=>{let s="";for(let i=0;i<n;i++){const a=(seed*7919+i*2417)%360, r=8+((seed+i*331)%26); s+=`<circle cx="${112+Math.cos(a*Math.PI/180)*r}" cy="${60+Math.sin(a*Math.PI/180)*r*0.62}" r="${1.6+((seed*i)%3)}" fill="${color}"/>`;}return s;},
-  chub: (c1,c2)=>`<rect x="48" y="34" width="128" height="52" rx="26" fill="${c1}"/><ellipse cx="176" cy="60" rx="12" ry="26" fill="${c2}"/><path d="M62 44 C90 38 130 38 158 44" stroke="${c2}" stroke-width="3" fill="none" opacity=".5"/><rect x="40" y="50" width="10" height="20" rx="4" fill="${C.boardD}"/>`,
-  slices3: (c1,c2)=>`<path d="M40 84 A52 40 0 0 1 144 84 Z" fill="${c1}" stroke="${c2}" stroke-width="4" transform="rotate(-8 92 84)"/><path d="M62 92 A48 36 0 0 1 158 92 Z" fill="${c1}" stroke="${c2}" stroke-width="4"/><path d="M84 100 A44 32 0 0 1 172 100 Z" fill="${c1}" stroke="${c2}" stroke-width="4" transform="rotate(6 128 100)"/>`,
-  board: ()=>`<rect x="18" y="70" width="188" height="34" rx="6" fill="${C.board}"/><rect x="18" y="70" width="188" height="34" rx="6" fill="none" stroke="${C.boardD}" stroke-width="3"/><path d="M34 72 L34 102 M70 72 L70 102 M106 72 L106 102 M142 72 L142 102 M178 72 L178 102" stroke="${C.boardD}" stroke-width="2" opacity=".4"/><circle cx="56" cy="70" r="10" fill="${C.red}"/><circle cx="92" cy="68" r="12" fill="${C.pink}"/><circle cx="130" cy="70" r="9" fill="${C.deep}"/><ellipse cx="166" cy="69" rx="14" ry="8" fill="${C.skin}"/>`,
-  lardo: ()=>`<rect x="40" y="36" width="144" height="48" rx="10" fill="${C.fat}"/><rect x="40" y="36" width="144" height="48" rx="10" fill="none" stroke="#D8C9A8" stroke-width="3"/><rect x="40" y="36" width="144" height="12" rx="6" fill="${C.skin}" opacity=".7"/><path d="M60 62 l14 -8 M84 66 l14 -8 M110 62 l14 -8 M136 66 l14 -8" stroke="#C9B78E" stroke-width="2"/>`,
-  jar: (label)=>`<path d="M70 34 L154 34 L146 96 A14 10 0 0 1 118 100 L78 100 A14 10 0 0 1 50 96 Z" transform="translate(0,-4)" fill="${label}" opacity=".85"/><rect x="64" y="22" width="96" height="12" rx="5" fill="${C.boardD}"/><circle cx="90" cy="64" r="4" fill="${C.fat}"/><circle cx="118" cy="76" r="3.4" fill="${C.fat}"/><circle cx="104" cy="50" r="3" fill="${C.fat}"/>`,
-  nduja: ()=>`<path d="M60 52 C70 34 130 28 156 42 C176 52 172 76 150 84 C120 94 76 88 62 74 C56 66 56 60 60 52Z" fill="${C.red}"/><path d="M84 56 q10 -6 20 0 M124 52 q10 -6 20 0 M100 72 q10 -6 20 0" stroke="${C.deep}" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="146" cy="62" r="4" fill="${C.fat}"/>`
-};
-
-/* rendered portraits (Qwen-Image-2.1) — day -> filename stem */
 const PHOTOS = {
   1:"01-prosciutto-parma", 2:"02-mortadella", 3:"03-finocchiona", 4:"04-coppa",
   5:"05-bresaola", 6:"06-pancetta", 7:"07-guanciale", 8:"08-nduja",
@@ -434,40 +418,52 @@ const PHOTOS = {
   25:"25-grande-tagliere"
 };
 
-function art(meat){
-  if (PHOTOS[meat.d]) {
-    return `<img src="illustrations/thumbs/salami-${PHOTOS[meat.d]}.jpg" alt="${meat.name} portrait">`;
-  }
-  const map = {
-    1:["prosciutto"], 2:["roundSlice", C.pink, C.pinkD, ILLUSTRATIONS.dots(7,26,C.green)+ILLUSTRATIONS.dots(13,14,C.fat)],
-    3:["roundSlice", C.red, C.deep, ILLUSTRATIONS.dots(5,30,C.boardD)], 4:["slices3", C.red, C.deep],
-    5:["chub", "#8E3B3B", "#6E2A2A"], 6:["chub", C.pinkD, "#A96A5B"], 7:["chub", C.skin, "#C99A7E"],
-    8:["nduja"], 9:["chub", C.red, C.deep], 10:["prosciutto", C.deep, "#5E1512"],
-    11:["chub", "#7A4A33", "#5C3625"], 12:["lardo"], 13:["board"], 14:["chub", C.red, C.deep],
-    15:["jar", C.pinkD], 16:["chub", C.red, C.deep], 17:["slices3", C.red, "#5E1512"],
-    18:["prosciutto", "#8E2F28", "#611915"], 19:["roundSlice", C.red, C.deep, ILLUSTRATIONS.dots(9,24,C.boardD)],
-    20:["chub", "#7E3A34", "#5C2823"], 21:["jar", C.red], 22:["chub", C.skin, "#C99A7E"],
-    23:["roundSlice", "#B98A5E", "#96683F", ILLUSTRATIONS.dots(3,20,C.deep)],
-    24:["jar", C.skin], 25:["board"]
-  };
-  const m = map[meat.d];
-  let inner;
-  if(m[0]==="prosciutto") inner = ILLUSTRATIONS.prosciutto(m[1]||C.red, m[2]||C.fat);
-  else if(m[0]==="roundSlice") inner = ILLUSTRATIONS.roundSlice(m[1], m[2], m[3]);
-  else if(m[0]==="chub") inner = ILLUSTRATIONS.chub(m[1], m[2]);
-  else if(m[0]==="slices3") inner = ILLUSTRATIONS.slices3(m[1], m[2]);
-  else if(m[0]==="jar") inner = ILLUSTRATIONS.jar(m[1]);
-  else inner = ILLUSTRATIONS[m[0]](m[1], m[2], m[3]);
-  return `<svg viewBox="0 0 224 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${meat.name} illustration">${inner}</svg>`;
-}
+const ALT = {
+  1:"A prosciutto di Parma in a gold crown and red velvet cape, smiling serenely above a bed of sliced ham",
+  2:"A mortadella slice with a blissful face, sunglasses on its head and a pearl necklace, reclining on a small sofa in white gloves",
+  3:"Finocchiona as a stout farmer in a trench coat and wide-brimmed hat, holding a bundle of wild fennel at dusk among cypress trees",
+  4:"Coppa as a stern man in a dark suit and pink headscarf, a glass of red wine on the table in front of him",
+  5:"A slice of bresaola carved like a Roman bust, laurel-crowned, on a marble plinth beside a lemon wedge",
+  6:"Pancetta as a construction worker in a hard hat and hi-vis vest, arms crossed beside a tall stack of pasta",
+  7:"Guanciale as a pale, wide-eyed noblewoman in an embroidered gown, mouth open in alarm, candles behind her",
+  8:"'Nduja as a furious orange wrestler in a ring, brandishing a wooden spoon amid flying chilli flakes",
+  9:"Soppressata as a flat stone-like medallion bearing the stern face of a man, on a marble base",
+  10:"Culatello wrapped in white cloth like a pear, with a mild elderly face, resting in a straw nest under a shaft of light",
+  11:"Speck as a smoky, weathered figure with a feather in its cap, smiling among snowy pine trees",
+  12:"A block of Colonnata lardo carved with a classical marble face, sunglasses on top and a sprig of rosemary, on a marble pedestal",
+  13:"Porchetta as a laughing roll crowned with laurel, garlic cloves tucked into its toga",
+  14:"A pale, bespectacled salame Felino standing upright beside a long wooden pole in a vaulted hall",
+  15:"Cotechino as a small orange gentleman in a tuxedo and party hat, raising a glass of red wine amid confetti",
+  16:"Ventricina as a jubilant round figure waving two red flags, a gold medal on its chest",
+  17:"Capocollo as a slice with a man's face, in a lace ruff, holding a chilli in a white-gloved hand",
+  18:"San Daniele ham draped like a hooded figure on a balcony above a mountain lake",
+  19:"Spianata calabra as a flat slab with a face in sunglasses on a beach towel, beside a cocktail and a parasol",
+  20:"Mocetta as a craggy, stone-faced mountaineer on a snowy summit beside an ice axe",
+  21:"Ciauscolo as a sleepy, rounded pink figure napping on a piano with a garlic bulb on its head and a glass of white wine nearby",
+  22:"A tall white bottle-shaped salame in a powdered wig and frilled cravat, a quill at its side",
+  23:"A pile of golden ciccioli, each crisp piece bearing a tiny face, by candlelight",
+  24:"Zampone as a crowned, glossy brown king raising a goblet over a bed of lentils",
+  25:"A very long wooden table covered end to end in an elaborate spread of cured meats, in a grand empty hall",
+};
 
+/* Portrait for a door. decorative=true gives the small door thumbnail empty alt text, because
+   the door button's aria-label already names the salume; the detail panel carries the full description. */
+function art(meat, decorative){
+  const alt = decorative ? "" : ALT[meat.d];
+  return `<img src="illustrations/thumbs/salami-${PHOTOS[meat.d]}.jpg" alt="${alt}" decoding="async">`;
+}
 
 /* ---------- doors ---------- */
 const doorsEl = document.getElementById("doors");
 const cardEl  = document.getElementById("detailCard");
 const phEl    = document.getElementById("placeholder");
 const countEl = document.getElementById("openCount");
-let opened = new Set(JSON.parse(localStorage.getItem("salami-xmas-2026")||"[]"));
+/* Storage can be blocked (private mode, strict settings) or hold junk; the calendar must still render. */
+let opened = new Set();
+try {
+  const saved = JSON.parse(localStorage.getItem("salami-xmas-2026") || "[]");
+  if(Array.isArray(saved)) saved.forEach(d=>{ if(Number.isInteger(d) && d>=1 && d<=25) opened.add(d); });
+} catch(e) { /* start fresh */ }
 let active = null;
 
 /* today's door during Advent (Dec 1-25, local time); null otherwise */
@@ -478,9 +474,8 @@ MEATS.forEach(meat=>{
   const b = document.createElement("button");
   b.className = "door" + (meat.d===25 ? " christmas":"") + (meat.d===today ? " today":"");
   b.dataset.day = meat.d;
-  b.setAttribute("role","gridcell");
   b.setAttribute("aria-label", opened.has(meat.d) ? `Door ${meat.d}: ${meat.name}` : `Door ${meat.d}${meat.d===today ? ", today":""}, not yet opened`);
-  b.innerHTML = `<span class="num">${meat.d}</span><span class="meat-mini" data-name="${meat.name}">${art(meat)}</span>`;
+  b.innerHTML = `<span class="num">${meat.d}</span><span class="meat-mini" data-name="${meat.name}">${opened.has(meat.d) ? art(meat, true) : ""}</span>`;
   b.addEventListener("click", ()=>openDoor(meat.d, b));
   doorsEl.appendChild(b);
   if(opened.has(meat.d)) b.classList.add("open");
@@ -490,13 +485,15 @@ function openDoor(d, btn){
   const meat = MEATS[d-1];
   const first = !opened.has(d);
   opened.add(d);
-  localStorage.setItem("salami-xmas-2026", JSON.stringify([...opened]));
+  try { localStorage.setItem("salami-xmas-2026", JSON.stringify([...opened])); } catch(e) { /* session-only */ }
+  const mini = btn.querySelector(".meat-mini");
+  if(!mini.firstChild) mini.innerHTML = art(meat, true);
   btn.classList.add("open");
   btn.setAttribute("aria-label", `Door ${d}: ${meat.name}`);
   document.querySelectorAll(".door.active").forEach(x=>x.classList.remove("active"));
   btn.classList.add("active");
   active = d;
-  history.replaceState(null, "", `#door-${d}`);
+  try { history.replaceState(null, "", `#door-${d}`); } catch(e) { /* some file:// contexts refuse */ }
   countEl.textContent = opened.size;
   phEl.style.display = "none";
   cardEl.classList.remove("show");
