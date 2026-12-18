@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salami Christmas | The Salumi Advent Calendar</title>
+<meta name="description" content="A free online salumi advent calendar. Twenty-five doors. Twenty-five Italian lunch meats. December 1 through Christmas Day.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F2EBDD;
+    --surface: #E7DCC6;
+    --accent: #9E2B25;
+    --accent-deep: #7A1F1B;
+    --ink: #2B2118;
+    --muted: #6C6252;
+    --hairline: rgba(46, 42, 37, .12);
+    --display: 'Fraunces', 'Times New Roman', serif;
+    --text: 'Figtree', 'Helvetica Neue', Arial, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--text);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* locally generated grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 40;
+    opacity: .045;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(24px, 5vw, 72px); }
+
+  /* ---------- header ---------- */
+  header { padding: 28px 0; border-bottom: 1px solid var(--hairline); }
+  .headrow { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .wordmark { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink); }
+  .seal {
+    width: 46px; height: 46px; flex: none;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #F6EFDF;
+    display: grid; place-items: center;
+    font-family: var(--display); font-weight: 500; font-size: 22px; font-style: italic;
+    box-shadow: inset 0 0 0 1px rgba(246,239,223,.35);
+  }
+  .wordmark .name { font-family: var(--display); font-weight: 500; font-size: 20px; line-height: 1.1; }
+  .wordmark .name small { display: block; font-family: var(--text); font-weight: 600; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+  .headtag {
+    font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--muted); border: 1px solid var(--hairline); border-radius: 2px; padding: 8px 14px;
+  }
+
+  /* ---------- hero ---------- */
+  .hero { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 5vw, 72px); align-items: center; padding-top: clamp(56px, 9vh, 112px); padding-bottom: clamp(48px, 7vh, 88px); }
+  .kicker { font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; text-wrap: balance; }
+  h1 { font-family: var(--display); font-weight: 300; font-size: clamp(2.6rem, 6vw, 5.5rem); line-height: 1.02; letter-spacing: -0.01em; }
+  h1 em { font-style: italic; font-weight: 500; color: var(--accent); }
+  .hero p.lede { margin-top: 24px; font-size: 17px; max-width: 52ch; color: var(--ink); }
+  .hero .meta { margin-top: 32px; display: flex; gap: 32px; flex-wrap: wrap; }
+  .hero .meta div b { display: block; font-family: var(--display); font-weight: 500; font-size: 24px; color: var(--ink); }
+  .hero .meta div span { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .hero-art { position: relative; }
+  .hero-art svg { display: block; width: 100%; height: auto; }
+  .hero-art figcaption { position: absolute; bottom: -6px; right: 0; font-size: 12px; color: var(--muted); font-style: italic; font-family: var(--display); }
+
+  /* ---------- calendar section ---------- */
+  .cal-head { padding-top: 40px; padding-bottom: 28px; border-top: 1px solid var(--hairline); display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .cal-head h2 { font-family: var(--display); font-weight: 300; font-size: 38px; }
+  .cal-head h2 em { font-style: italic; font-weight: 500; }
+  .cal-head .count { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .cal-head .count b { color: var(--accent); }
+
+  .calendar { display: grid; grid-template-columns: 3fr 2fr; gap: clamp(32px, 4vw, 64px); align-items: start; padding-bottom: clamp(56px, 8vh, 96px); }
+
+  .doors { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .door {
+    position: relative; aspect-ratio: 1; border: none; cursor: pointer;
+    background: #E9DCC0;
+    border-radius: 20px;
+    box-shadow: inset 0 0 0 1px rgba(46, 42, 37, .22);
+    font-family: var(--text);
+    display: grid; place-items: center;
+    perspective: 600px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .door .num {
+    font-family: var(--display); font-weight: 500; font-size: clamp(20px, 2.4vw, 30px);
+    color: var(--ink); transition: opacity 320ms ease-out;
+  }
+  .door .num::after {
+    content: ""; display: block; width: 18px; height: 2px; background: var(--accent);
+    margin: 8px auto 0; opacity: 0; transition: opacity 320ms ease-out;
+  }
+  .door:hover .num::after, .door:focus-visible .num::after { opacity: 1; }
+  .door .meat-mini { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transform: rotateY(90deg); transition: opacity 320ms ease-out, transform 320ms ease-out; pointer-events: none; }
+  .door .meat-mini svg { width: 68%; height: 68%; }
+  .door .meat-mini img { width: 84%; height: 84%; object-fit: cover; border-radius: 8px; box-shadow: 0 2px 10px rgba(43,33,24,.25); }
+  .door .meat-mini::after { content: attr(data-name); position: absolute; bottom: 9%; left: 0; right: 0; text-align: center; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep); }
+  .door.open { background: #F6F0E2; }
+  .door.open .num { opacity: 0; }
+  .door.open .meat-mini { opacity: 1; transform: rotateY(0deg); }
+  .door.active { box-shadow: inset 0 0 0 2px var(--accent); }
+  .door:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .door.christmas { grid-column: span 2; aspect-ratio: 2.1; }
+  .door.christmas .num { font-size: clamp(22px, 2.6vw, 34px); }
+
+  /* ---------- detail panel ---------- */
+  .detail { position: sticky; top: 32px; background: #F6F0E2; border-radius: 20px; box-shadow: inset 0 0 0 1px var(--hairline); padding: 32px; min-height: 480px; display: flex; flex-direction: column; }
+  .detail .placeholder { margin: auto; text-align: center; color: var(--muted); max-width: 30ch; }
+  .detail .placeholder .big { font-family: var(--display); font-style: italic; font-weight: 300; font-size: 24px; color: var(--ink); margin-bottom: 10px; }
+  .detail-card { display: none; flex-direction: column; gap: 16px; }
+  .detail-card.show { display: flex; animation: rise 320ms ease-out; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .detail-card .day { font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+  .detail-card .art { align-self: center; width: min(240px, 70%); margin: 8px 0; }
+  .detail-card .art svg { width: 100%; height: auto; display: block; }
+  .detail-card .art img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 12px; box-shadow: 0 6px 24px rgba(43,33,24,.28); }
+  .detail-card h3 { font-family: var(--display); font-weight: 500; font-size: 30px; line-height: 1.1; }
+  .detail-card .region { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .detail-card p { font-size: 15px; color: var(--ink); }
+  .detail-card .pair { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--hairline); font-size: 14px; }
+  .detail-card .pair b { font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: 12px; color: var(--muted); display: block; margin-bottom: 4px; }
+  .detail-card .pair i { font-family: var(--display); font-size: 17px; }
+
+  /* ---------- editorial ---------- */
+  .editorial { border-top: 1px solid var(--hairline); padding-top: clamp(56px, 9vh, 112px); padding-bottom: clamp(56px, 9vh, 112px); display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 5vw, 72px); }
+  .editorial h2 { font-family: var(--display); font-weight: 300; font-size: 38px; line-height: 1.1; }
+  .editorial h2 em { font-style: italic; font-weight: 500; color: var(--accent); }
+  .editorial .body p { margin-bottom: 20px; max-width: 62ch; }
+  .editorial .body p:last-child { margin-bottom: 0; }
+  .editorial .body b { font-weight: 600; }
+
+  /* ---------- faq ---------- */
+  .faq { border-top: 1px solid var(--hairline); padding-top: clamp(56px, 9vh, 112px); padding-bottom: clamp(56px, 9vh, 112px); display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 5vw, 72px); }
+  .faq h2 { font-family: var(--display); font-weight: 300; font-size: 38px; }
+  .faq .qa { border-bottom: 1px solid var(--hairline); padding: 24px 0; }
+  .faq .qa:first-child { padding-top: 0; }
+  .faq .qa:last-child { border-bottom: none; }
+  .faq .qa h3 { font-family: var(--display); font-weight: 500; font-size: 22px; margin-bottom: 10px; }
+  .faq .qa p { max-width: 62ch; color: var(--ink); }
+
+  /* ---------- footer ---------- */
+  footer { border-top: 1px solid var(--hairline); background: var(--surface); }
+  .footgrid { padding-top: clamp(48px, 7vh, 80px); padding-bottom: clamp(48px, 7vh, 80px); display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 5vw, 72px); }
+  .footgrid h4 { font-family: var(--display); font-weight: 500; font-size: 24px; margin-bottom: 8px; }
+  .footgrid .sisters { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .footgrid .sisters a { color: var(--accent-deep); text-decoration: none; border-bottom: 1px solid var(--hairline); width: fit-content; padding-bottom: 1px; }
+  .footgrid .sisters a:hover { border-bottom-color: var(--accent); }
+  .footgrid .sisters a i { font-family: var(--display); font-size: 16px; }
+  .footgrid .col small { display: block; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .footgrid .links { display: flex; gap: 24px; flex-wrap: wrap; }
+  .footgrid .links a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--hairline); }
+  .footgrid .links a:hover { border-bottom-color: var(--accent); }
+  .footnote { border-top: 1px solid var(--hairline); padding-top: 20px; padding-bottom: 28px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .hero, .calendar, .editorial, .faq, .footgrid { grid-template-columns: 1fr; }
+    .detail { position: static; min-height: 0; }
+    .doors { gap: 10px; }
+    .hero-art { max-width: 420px; }
+  }
+  @media (max-width: 520px) {
+    .doors { grid-template-columns: repeat(4, 1fr); }
+    .door.christmas { grid-column: span 4; aspect-ratio: 3.2; }
+    .detail { padding: 24px 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap headrow">
+    <a class="wordmark" href="#">
+      <span class="seal">S</span>
+      <span class="name">Salami Christmas<small>Salumi Advent Calendar</small></span>
+    </a>
+    <span class="headtag">Edizione 2026</span>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <p class="kicker">December 1 &ndash; 25&nbsp;&middot; Free&nbsp;&middot; No account&nbsp;&middot; No refrigeration required</p>
+      <h1>Twenty-five days.<br>Twenty-five <em>salumi.</em></h1>
+      <p class="lede">Every morning of Advent, open a door. Behind it: an Italian lunch meat, drawn in full ceremonial detail, with its region, its story, and what to drink while it disappears. That is the entire proposition.</p>
+      <div class="meta">
+        <div><b>25</b><span>Doors</span></div>
+        <div><b>0</b><span>Videos of anything else</span></div>
+        <div><b>100%</b><span>Cured</span></div>
+      </div>
+    </div>
+    <figure class="hero-art" id="heroArt" aria-hidden="false"></figure>
+  </section>
+
+  <div class="wrap cal-head" id="calendar">
+    <h2>Il Calendario <em>2026</em></h2>
+    <span class="count"><b id="openCount">0</b> of 25 doors opened</span>
+  </div>
+
+  <section class="wrap calendar">
+    <div class="doors" id="doors" role="grid" aria-label="Salumi advent calendar, December 1 to 25"></div>
+    <aside class="detail" id="detail" aria-live="polite">
+      <div class="placeholder" id="placeholder">
+        <p class="big">Scegli una porta.</p>
+        <p>Tap any door to reveal the day's salume. They stay open. We are not monsters.</p>
+      </div>
+      <div class="detail-card" id="detailCard"></div>
+    </aside>
+  </section>
+
+  <section class="wrap editorial">
+    <h2>A calendar with a <em>salume</em> for each day</h2>
+    <div class="body">
+      <p><b>Salami Christmas</b> is a free online salumi advent calendar, launched in 2026 by people who looked at the month of December and asked a simple question: what if each day of it contained a different cured Italian meat?</p>
+      <p>Each door of the calendar holds one <b>salume</b> from a different region of Italy: prosciutto from Parma, culatello from the fog of the Po Valley, 'nduja from Calabria, lardo carved from marble shelves in Colonnata. The collection runs December 1 through Christmas Day, when the calendar abandons restraint entirely and opens onto <b>the grand tagliere</b>, a board of everything at once.</p>
+      <p>There is no account. There is no payment. There is no video, because a salume does not perform; it waits. Open a door, read its notes, and go find the real thing at a proper salumeria. That last part is on you.</p>
+    </div>
+  </section>
+
+  <section class="wrap faq">
+    <h2>Questions</h2>
+    <div>
+      <div class="qa">
+        <h3>Is Salami Christmas free?</h3>
+        <p>Yes. The meats are free to look at. The real meats cost whatever your local salumeria charges, and are worth every cent.</p>
+      </div>
+      <div class="qa">
+        <h3>Can I revisit an earlier salume?</h3>
+        <p>Yes. Once a door is open it stays open, saved in your browser. Cured meats, like good decisions, keep.</p>
+      </div>
+      <div class="qa">
+        <h3>Why are there no videos?</h3>
+        <p>We considered it. Then we remembered that the internet already contains every video it will ever need, and that a slice of culatello held to a window light is cinema enough.</p>
+      </div>
+      <div class="qa">
+        <h3>Is this appropriate for children?</h3>
+        <p>More appropriate than most things on the internet. It is a calendar about lunch meat.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footgrid">
+    <div>
+      <h4>More holiday meats</h4>
+      <p style="max-width:46ch; color:var(--ink);">The canon expands. A calendar is only the beginning of the charcuterie year.</p>
+      <div class="sisters">
+        <a href="#" aria-disabled="true"><i>Prosciutto Easter</i> &mdash; the resurrection, thinly sliced</a>
+        <a href="#" aria-disabled="true"><i>Cotechino Capodanno</i> &mdash; one lentil per wish</a>
+        <a href="#" aria-disabled="true"><i>Baccal&agrave; Fridays</i> &mdash; it is not a lunch meat. It insists.</a>
+      </div>
+    </div>
+    <div class="col">
+      <small>Salami Christmas</small>
+      <div class="links">
+        <a href="#">Contact</a>
+        <a href="#">Legal notice</a>
+        <a href="#">Linktree</a>
+        <a href="#calendar">The calendar</a>
+      </div>
+      <p style="margin-top:20px; font-size:14px; color:var(--muted); max-width:38ch;">No meats were harmed in the making of this calendar. Several were eaten during it.</p>
+    </div>
+  </div>
+  <div class="wrap footnote">
+    <span>Salami Christmas &mdash; Copyright</span>
+    <span>Mangia bene, ridi spesso.</span>
+  </div>
+</footer>
+
+<script>
+/* ---------- data: 25 days ---------- */
+const MEATS = [
+  {d:1,  name:"Prosciutto di Parma",    region:"Emilia-Romagna", pair:"Lambrusco, cold",      blurb:"Sixty weeks of salt, air and patience from the hills of Parma. Sweet, nutty, and sliced so thin the label shows through it. The flagship, for good reason."},
+  {d:2,  name:"Mortadella",             region:"Bologna",        pair:"Pignoletto frizzante", blurb:"The original bologna, before the world got its hands on it. Silky pink, studded with pistachio, perfumed with myrtle. Romans once paid rent with it."},
+  {d:3,  name:"Finocchiona",            region:"Tuscany",        pair:"Chianti Classico",     blurb:"A fat Tuscan salame blushed with wild fennel seeds. Legend says a thief masked stolen pork with fennel and accidentally founded a tradition."},
+  {d:4,  name:"Coppa",                  region:"Piacenza",       pair:"Barbera",              blurb:"The neck of the pig, dry-cured in its own casing. Marble like a cathedral floor. In America they call it capicola; in the Sopranos, gabagool."},
+  {d:5,  name:"Bresaola",               region:"Valtellina",     pair:"Sforzato di Valtellina", blurb:"Beef, air-dried in the Alps for months until it turns the color of garnets. Lean, faintly sweet, served with lemon and olive oil. The athlete of the case."},
+  {d:6,  name:"Pancetta",               region:"Emilia",         pair:"Sangiovese",           blurb:"Pork belly, rolled with pepper and cured until firm. Rarely the star, always the foundation. Every carbonara ever loved owes it a debt."},
+  {d:7,  name:"Guanciale",              region:"Lazio",          pair:"Frascati",             blurb:"Cured pork jowl. Unapologetically fatty, the soul of amatriciana and carbonara. Rendered slowly, it turns into something between bacon and butter."},
+  {d:8,  name:"'Nduja",                 region:"Calabria",       pair:"Montepulciano",        blurb:"A soft, spreadable salame built from Calabrian chiles and fire. Spoon it on bread, into eggs, onto anything standing still. The one that fights back."},
+  {d:9,  name:"Soppressata di Calabria",region:"Calabria",       pair:"Ciro rosso",           blurb:"Coarsely ground, pressed under weights, kissed with peperoncino. Rustic and proud. Its name literally means suppressed, which is also its fate on any board."},
+  {d:10, name:"Culatello di Zibello",   region:"Emilia",         pair:"Fortana dei Colli",    blurb:"The heart of the prosciutto, cured in fog along the Po. Wrapped in pig's bladder, aged in damp cellars, limited by law and by humidity. The king, and priced like it."},
+  {d:11, name:"Speck Alto Adige",       region:"Alto Adige",     pair:"Gewurztraminer",       blurb:"Half Italian, half Austrian, all smoke. Cold-smoked over beech and juniper, then mountain-cured. Smells like a pine forest that decided to feed you."},
+  {d:12, name:"Lardo di Colonnata",     region:"Tuscany",        pair:"Vernaccia",            blurb:"Back fat cured in marble basins with rosemary, sage and sea salt for six months. Served in translucent ribbons over warm bread. Metaphorically, a fighter jet."},
+  {d:13, name:"Porchetta",              region:"Lazio",          pair:"Castelli Romani",      blurb:"A whole pig, deboned, stuffed with garlic and wild fennel, roasted for hours over wood. Sold from white vans across Italy. Technically fresh, spiritually cured."},
+  {d:14, name:"Salame Felino",          region:"Emilia",         pair:"Malvasia",             blurb:"From the village of Felino, where Bologna sends its beef. Delicate, sweet, short-aged. The gentle entry point for anyone new to the whole enterprise."},
+  {d:15, name:"Cotechino",              region:"Modena",         pair:"Lambrusco Grasparossa", blurb:"A fresh, spiced pork sausage that must be cooked, saved in Italy for New Year's Eve with lentils. Today it appears on this calendar purely by ambition."},
+  {d:16, name:"Ventricina",             region:"Abruzzo",        pair:"Montepulciano d'Abruzzo", blurb:"A peasant salame packed with sweet peppers, black pepper and sometimes orange peel. Loud in flavor and appearance. Abruzzo on a slice."},
+  {d:17, name:"Capocollo",              region:"Calabria",       pair:"Aglianico",            blurb:"The choice cut between head and shoulder, dry-cured with paprika and wild herbs. Silky, aromatic, and the cut that keeps charcutiers humble."},
+  {d:18, name:"Prosciutto di San Daniele",region:"Friuli",       pair:"Ribolla Gialla",       blurb:"Cured where the Adriatic breeze meets Alpine air, legs left longer, aged with the bone in. Fruitier and darker than Parma. The friendly rivalry is real."},
+  {d:19, name:"Spianata Calabra",       region:"Calabria",       pair:"Melissa",              blurb:"Pressed flat under weights, thick-cut, laced with peperoncino and fennel. The grid pattern on its face is the press talking. Cut it thick or not at all."},
+  {d:20, name:"Mocetta",                region:"Valle d'Aosta",  pair:"Petit Rouge",          blurb:"Alpine beef or ibex, dried high above the fog line until rock-hard, then shaved into gossamer. Mountain air is the other ingredient. There is no substitute for it."},
+  {d:21, name:"Ciauscolo",              region:"Le Marche",      pair:"Verdicchio",           blurb:"A soft, spreadable salame from the Marche hills, whipped with white wine and garlic. Technically a salame, practically a pate. Purple when fresh, honest always."},
+  {d:22, name:"Salame d'oca",           region:"Piedmont",       pair:"Barbaresco",           blurb:"Goose salami, once the pride of the Monferrato, nearly lost to time. Fatty, delicate, faintly sweet. The rarest door in the calendar."},
+  {d:23, name:"Ciccioli",               region:"Emilia-Romagna", pair:"Sangiovese di Romagna", blurb:"Pork scraps pressed with fat into dense little discs of everything the pig had left to give. Peasant food elevated by honesty. Crack one like biscotti."},
+  {d:24, name:"Zampone",                region:"Modena",         pair:"Lambrusco, obviously",  blurb:"The cotechino's big brother: spiced sausage stuffed into a pig's trotter and slow-cooked for hours. Christmas Eve's loud uncle. Served with lentils and warnings."},
+  {d:25, name:"La Grande Tagliere",     region:"All of Italy",   pair:"Everything open",       blurb:"Christmas Day. The grand board: everything above, at once, sliced and fanned across a table long enough for the whole family. No door after this one. This was the point."}
+];
+
+/* ---------- bespoke SVG salumi illustrations ---------- */
+const C = { red:"#9E2B25", deep:"#7A1F1B", fat:"#F2EBDD", pink:"#D89A8B", pinkD:"#C67F70", skin:"#E8B79A", ink:"#2B2118", board:"#C9A46B", boardD:"#B08A50", paper:"#F6F0E2", green:"#5B6B4A" };
+
+const ILLUSTRATIONS = {
+  prosciutto: (c1,c2)=>`<path d="M28 62 C60 18 150 10 196 34 C224 50 222 78 196 88 C150 108 70 104 40 84 C28 76 24 70 28 62Z" fill="${c1}"/><path d="M28 62 C60 18 150 10 196 34" fill="none" stroke="${c2}" stroke-width="7" stroke-linecap="round"/><path d="M44 74 C80 52 160 46 190 56" stroke="${c2}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".55"/><ellipse cx="86" cy="64" rx="12" ry="5" fill="${C.fat}" opacity=".8" transform="rotate(-12 86 64)"/><ellipse cx="140" cy="58" rx="9" ry="4" fill="${C.fat}" opacity=".7" transform="rotate(-8 140 58)"/>`,
+  roundSlice: (c1,c2,dots)=>`<circle cx="112" cy="60" r="46" fill="${c1}"/><circle cx="112" cy="60" r="46" fill="none" stroke="${c2}" stroke-width="5"/><circle cx="112" cy="60" r="34" fill="none" stroke="${c2}" stroke-width="2" opacity=".5"/>${dots}`,
+  dots: (seed,n,color)=>{let s="";for(let i=0;i<n;i++){const a=(seed*7919+i*2417)%360, r=8+((seed+i*331)%26); s+=`<circle cx="${112+Math.cos(a*Math.PI/180)*r}" cy="${60+Math.sin(a*Math.PI/180)*r*0.62}" r="${1.6+((seed*i)%3)}" fill="${color}"/>`;}return s;},
+  chub: (c1,c2)=>`<rect x="48" y="34" width="128" height="52" rx="26" fill="${c1}"/><ellipse cx="176" cy="60" rx="12" ry="26" fill="${c2}"/><path d="M62 44 C90 38 130 38 158 44" stroke="${c2}" stroke-width="3" fill="none" opacity=".5"/><rect x="40" y="50" width="10" height="20" rx="4" fill="${C.boardD}"/>`,
+  slices3: (c1,c2)=>`<path d="M40 84 A52 40 0 0 1 144 84 Z" fill="${c1}" stroke="${c2}" stroke-width="4" transform="rotate(-8 92 84)"/><path d="M62 92 A48 36 0 0 1 158 92 Z" fill="${c1}" stroke="${c2}" stroke-width="4"/><path d="M84 100 A44 32 0 0 1 172 100 Z" fill="${c1}" stroke="${c2}" stroke-width="4" transform="rotate(6 128 100)"/>`,
+  board: ()=>`<rect x="18" y="70" width="188" height="34" rx="6" fill="${C.board}"/><rect x="18" y="70" width="188" height="34" rx="6" fill="none" stroke="${C.boardD}" stroke-width="3"/><path d="M34 72 L34 102 M70 72 L70 102 M106 72 L106 102 M142 72 L142 102 M178 72 L178 102" stroke="${C.boardD}" stroke-width="2" opacity=".4"/><circle cx="56" cy="70" r="10" fill="${C.red}"/><circle cx="92" cy="68" r="12" fill="${C.pink}"/><circle cx="130" cy="70" r="9" fill="${C.deep}"/><ellipse cx="166" cy="69" rx="14" ry="8" fill="${C.skin}"/>`,
+  lardo: ()=>`<rect x="40" y="36" width="144" height="48" rx="10" fill="${C.fat}"/><rect x="40" y="36" width="144" height="48" rx="10" fill="none" stroke="#D8C9A8" stroke-width="3"/><rect x="40" y="36" width="144" height="12" rx="6" fill="${C.skin}" opacity=".7"/><path d="M60 62 l14 -8 M84 66 l14 -8 M110 62 l14 -8 M136 66 l14 -8" stroke="#C9B78E" stroke-width="2"/>`,
+  jar: (label)=>`<path d="M70 34 L154 34 L146 96 A14 10 0 0 1 118 100 L78 100 A14 10 0 0 1 50 96 Z" transform="translate(0,-4)" fill="${label}" opacity=".85"/><rect x="64" y="22" width="96" height="12" rx="5" fill="${C.boardD}"/><circle cx="90" cy="64" r="4" fill="${C.fat}"/><circle cx="118" cy="76" r="3.4" fill="${C.fat}"/><circle cx="104" cy="50" r="3" fill="${C.fat}"/>`,
+  nduja: ()=>`<path d="M60 52 C70 34 130 28 156 42 C176 52 172 76 150 84 C120 94 76 88 62 74 C56 66 56 60 60 52Z" fill="${C.red}"/><path d="M84 56 q10 -6 20 0 M124 52 q10 -6 20 0 M100 72 q10 -6 20 0" stroke="${C.deep}" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="146" cy="62" r="4" fill="${C.fat}"/>`
+};
+
+/* rendered portraits (Qwen-Image-2.1) — day -> filename stem */
+const PHOTOS = {
+  1:"01-prosciutto-parma", 2:"02-mortadella", 3:"03-finocchiona", 4:"04-coppa",
+  5:"05-bresaola", 6:"06-pancetta", 7:"07-guanciale", 8:"08-nduja",
+  9:"09-soppressata", 10:"10-culatello", 11:"11-speck", 12:"12-lardo-colonnata",
+  13:"13-porchetta", 14:"14-salame-felino", 15:"15-cotechino", 16:"16-ventricina",
+  17:"17-capocollo", 18:"18-san-daniele", 19:"19-spianata-calabra", 20:"20-mocetta",
+  21:"21-ciauscolo", 22:"22-salame-doca", 23:"23-ciccioli", 24:"24-zampone",
+  25:"25-grande-tagliere"
+};
+
+function art(meat){
+  if (PHOTOS[meat.d]) {
+    return `<img src="illustrations/thumbs/salami-${PHOTOS[meat.d]}.jpg" alt="${meat.name} portrait">`;
+  }
+  const map = {
+    1:["prosciutto"], 2:["roundSlice", C.pink, C.pinkD, ILLUSTRATIONS.dots(7,26,C.green)+ILLUSTRATIONS.dots(13,14,C.fat)],
+    3:["roundSlice", C.red, C.deep, ILLUSTRATIONS.dots(5,30,C.boardD)], 4:["slices3", C.red, C.deep],
+    5:["chub", "#8E3B3B", "#6E2A2A"], 6:["chub", C.pinkD, "#A96A5B"], 7:["chub", C.skin, "#C99A7E"],
+    8:["nduja"], 9:["chub", C.red, C.deep], 10:["prosciutto", C.deep, "#5E1512"],
+    11:["chub", "#7A4A33", "#5C3625"], 12:["lardo"], 13:["board"], 14:["chub", C.red, C.deep],
+    15:["jar", C.pinkD], 16:["chub", C.red, C.deep], 17:["slices3", C.red, "#5E1512"],
+    18:["prosciutto", "#8E2F28", "#611915"], 19:["roundSlice", C.red, C.deep, ILLUSTRATIONS.dots(9,24,C.boardD)],
+    20:["chub", "#7E3A34", "#5C2823"], 21:["jar", C.red], 22:["chub", C.skin, "#C99A7E"],
+    23:["roundSlice", "#B98A5E", "#96683F", ILLUSTRATIONS.dots(3,20,C.deep)],
+    24:["jar", C.skin], 25:["board"]
+  };
+  const m = map[meat.d];
+  let inner;
+  if(m[0]==="prosciutto") inner = ILLUSTRATIONS.prosciutto(m[1]||C.red, m[2]||C.fat);
+  else if(m[0]==="roundSlice") inner = ILLUSTRATIONS.roundSlice(m[1], m[2], m[3]);
+  else if(m[0]==="chub") inner = ILLUSTRATIONS.chub(m[1], m[2]);
+  else if(m[0]==="slices3") inner = ILLUSTRATIONS.slices3(m[1], m[2]);
+  else if(m[0]==="jar") inner = ILLUSTRATIONS.jar(m[1]);
+  else inner = ILLUSTRATIONS[m[0]](m[1], m[2], m[3]);
+  return `<svg viewBox="0 0 224 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${meat.name} illustration">${inner}</svg>`;
+}
+
+/* hero: a fanned platter */
+document.getElementById("heroArt").innerHTML = `
+<svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A platter of fanned salumi slices">
+  <ellipse cx="210" cy="196" rx="192" ry="150" fill="${C.board}"/>
+  <ellipse cx="210" cy="196" rx="192" ry="150" fill="none" stroke="${C.boardD}" stroke-width="4"/>
+  <ellipse cx="210" cy="196" rx="160" ry="122" fill="none" stroke="${C.boardD}" stroke-width="2" opacity=".5"/>
+  <g transform="rotate(-24 210 196)"><ellipse cx="140" cy="180" rx="86" ry="56" fill="${C.red}"/><ellipse cx="140" cy="180" rx="86" ry="56" fill="none" stroke="${C.deep}" stroke-width="5"/><ellipse cx="150" cy="176" rx="60" ry="34" fill="none" stroke="${C.deep}" stroke-width="2" opacity=".5"/><ellipse cx="118" cy="166" rx="14" ry="5" fill="${C.fat}" opacity=".45" transform="rotate(-14 118 166)"/></g>
+  <g transform="rotate(2 210 196)"><ellipse cx="216" cy="164" rx="84" ry="54" fill="${C.pink}"/><ellipse cx="216" cy="164" rx="84" ry="54" fill="none" stroke="${C.pinkD}" stroke-width="5"/><circle cx="196" cy="150" r="4" fill="${C.green}"/><circle cx="238" cy="176" r="3.6" fill="${C.green}"/><circle cx="216" cy="146" r="3.2" fill="${C.fat}"/><circle cx="248" cy="156" r="3" fill="${C.fat}"/></g>
+  <g transform="rotate(30 210 196)"><ellipse cx="286" cy="204" rx="80" ry="50" fill="${C.deep}"/><ellipse cx="286" cy="204" rx="80" ry="50" fill="none" stroke="#5E1512" stroke-width="5"/><ellipse cx="282" cy="200" rx="52" ry="28" fill="none" stroke="#5E1512" stroke-width="2" opacity=".5"/></g>
+  <g transform="rotate(-4 210 250)"><ellipse cx="180" cy="252" rx="66" ry="40" fill="${C.skin}"/><ellipse cx="180" cy="252" rx="66" ry="40" fill="none" stroke="#C99A7E" stroke-width="5"/></g>
+</svg>`;
+document.querySelector(".hero-art figcaption")?.remove();
+document.getElementById("heroArt").insertAdjacentHTML("beforeend","<figcaption>fig. 1 &mdash; the idea</figcaption>");
+
+/* ---------- doors ---------- */
+const doorsEl = document.getElementById("doors");
+const cardEl  = document.getElementById("detailCard");
+const phEl    = document.getElementById("placeholder");
+const countEl = document.getElementById("openCount");
+let opened = new Set(JSON.parse(localStorage.getItem("salami-xmas-2026")||"[]"));
+let active = null;
+
+MEATS.forEach(meat=>{
+  const b = document.createElement("button");
+  b.className = "door" + (meat.d===25 ? " christmas":"");
+  b.dataset.day = meat.d;
+  b.setAttribute("role","gridcell");
+  b.setAttribute("aria-label", opened.has(meat.d) ? `Door ${meat.d}: ${meat.name}` : `Door ${meat.d}, not yet opened`);
+  b.innerHTML = `<span class="num">${meat.d}</span><span class="meat-mini" data-name="${meat.name}">${art(meat)}</span>`;
+  b.addEventListener("click", ()=>openDoor(meat.d, b));
+  doorsEl.appendChild(b);
+  if(opened.has(meat.d)) b.classList.add("open");
+});
+
+function openDoor(d, btn){
+  const meat = MEATS[d-1];
+  const first = !opened.has(d);
+  opened.add(d);
+  localStorage.setItem("salami-xmas-2026", JSON.stringify([...opened]));
+  btn.classList.add("open");
+  btn.setAttribute("aria-label", `Door ${d}: ${meat.name}`);
+  document.querySelectorAll(".door.active").forEach(x=>x.classList.remove("active"));
+  btn.classList.add("active");
+  active = d;
+  countEl.textContent = opened.size;
+  phEl.style.display = "none";
+  cardEl.classList.remove("show");
+  void cardEl.offsetWidth; /* restart reveal */
+  cardEl.innerHTML = `
+    <span class="day">Door ${d} of 25${d===25 ? " &middot; Natale" : ""}${first ? " &middot; freshly opened" : ""}</span>
+    <div class="art">${art(meat)}</div>
+    <h3>${meat.name}</h3>
+    <span class="region">${meat.region}</span>
+    <p>${meat.blurb}</p>
+    <div class="pair"><b>Pair with</b><i>${meat.pair}</i></div>`;
+  cardEl.classList.add("show");
+}
+
+if(opened.size){ countEl.textContent = opened.size; }
+</script>
+</body>
+</html>
