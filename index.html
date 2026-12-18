@@ -82,9 +82,18 @@
   .hero .meta { margin-top: 32px; display: flex; gap: 32px; flex-wrap: wrap; }
   .hero .meta div b { display: block; font-family: var(--display); font-weight: 500; font-size: 24px; color: var(--ink); }
   .hero .meta div span { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  .hero-art { position: relative; }
-  .hero-art svg { display: block; width: 100%; height: auto; }
-  .hero-art figcaption { position: absolute; bottom: -6px; right: 0; font-size: 12px; color: var(--muted); font-style: italic; font-family: var(--display); }
+  .hero-art { position: relative; aspect-ratio: 1; }
+  /* each portrait is a print with a cream mat; the lift shadow belongs to illustrations only */
+  .hero-art .print {
+    position: absolute; display: block; height: auto;
+    border: 8px solid #F6F0E2; border-radius: 12px;
+    box-shadow: 0 6px 24px rgba(43,33,24,.28);
+  }
+  .hero-art .p-a { width: 66%; left: 0; bottom: 2%; transform: rotate(-3deg); z-index: 1; }
+  .hero-art .p-b { width: 54%; right: 0; top: 0; transform: rotate(4deg); z-index: 2; }
+  .hero-art .p-c { width: 42%; right: 6%; bottom: 0; transform: rotate(-1.5deg); z-index: 3; }
+  .hero-cta { margin-top: 28px; }
+  .door.today .num::after { opacity: 1; }
 
   /* ---------- calendar section ---------- */
   .cal-head { padding-top: 40px; padding-bottom: 28px; border-top: 1px solid var(--hairline); display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
@@ -258,13 +267,18 @@
       <p class="kicker">December 1 &ndash; 25&nbsp;&middot; Free&nbsp;&middot; No account&nbsp;&middot; No refrigeration required</p>
       <h1>Twenty-five days.<br>Twenty-five <em>salumi.</em></h1>
       <p class="lede">Every morning of Advent, open a door. Behind it: an Italian lunch meat, drawn in full ceremonial detail, with its region, its story, and what to drink while it disappears. That is the entire proposition.</p>
+      <button class="share-btn hero-cta" id="todayBtn" type="button">Open today&rsquo;s door</button>
       <div class="meta">
         <div><b>25</b><span>Doors</span></div>
         <div><b>0</b><span>Videos of anything else</span></div>
         <div><b>100%</b><span>Cured</span></div>
       </div>
     </div>
-    <figure class="hero-art" id="heroArt" aria-hidden="false"></figure>
+    <figure class="hero-art">
+      <img class="print p-a" src="illustrations/thumbs/salami-08-nduja.jpg" width="480" height="480" alt="'Nduja as a furious orange wrestler in a ring, brandishing a wooden spoon">
+      <img class="print p-b" src="illustrations/thumbs/salami-01-prosciutto-parma.jpg" width="480" height="480" alt="A prosciutto in a gold crown and red velvet cape, smiling serenely">
+      <img class="print p-c" src="illustrations/thumbs/salami-05-bresaola.jpg" width="480" height="480" alt="A slice of bresaola shaped like a Roman bust, laurel-crowned, beside a lemon wedge">
+    </figure>
   </section>
 
   <div class="wrap cal-head" id="calendar">
@@ -427,19 +441,6 @@ function art(meat){
   return `<svg viewBox="0 0 224 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${meat.name} illustration">${inner}</svg>`;
 }
 
-/* hero: a fanned platter */
-document.getElementById("heroArt").innerHTML = `
-<svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A platter of fanned salumi slices">
-  <ellipse cx="210" cy="196" rx="192" ry="150" fill="${C.board}"/>
-  <ellipse cx="210" cy="196" rx="192" ry="150" fill="none" stroke="${C.boardD}" stroke-width="4"/>
-  <ellipse cx="210" cy="196" rx="160" ry="122" fill="none" stroke="${C.boardD}" stroke-width="2" opacity=".5"/>
-  <g transform="rotate(-24 210 196)"><ellipse cx="140" cy="180" rx="86" ry="56" fill="${C.red}"/><ellipse cx="140" cy="180" rx="86" ry="56" fill="none" stroke="${C.deep}" stroke-width="5"/><ellipse cx="150" cy="176" rx="60" ry="34" fill="none" stroke="${C.deep}" stroke-width="2" opacity=".5"/><ellipse cx="118" cy="166" rx="14" ry="5" fill="${C.fat}" opacity=".45" transform="rotate(-14 118 166)"/></g>
-  <g transform="rotate(2 210 196)"><ellipse cx="216" cy="164" rx="84" ry="54" fill="${C.pink}"/><ellipse cx="216" cy="164" rx="84" ry="54" fill="none" stroke="${C.pinkD}" stroke-width="5"/><circle cx="196" cy="150" r="4" fill="${C.green}"/><circle cx="238" cy="176" r="3.6" fill="${C.green}"/><circle cx="216" cy="146" r="3.2" fill="${C.fat}"/><circle cx="248" cy="156" r="3" fill="${C.fat}"/></g>
-  <g transform="rotate(30 210 196)"><ellipse cx="286" cy="204" rx="80" ry="50" fill="${C.deep}"/><ellipse cx="286" cy="204" rx="80" ry="50" fill="none" stroke="#5E1512" stroke-width="5"/><ellipse cx="282" cy="200" rx="52" ry="28" fill="none" stroke="#5E1512" stroke-width="2" opacity=".5"/></g>
-  <g transform="rotate(-4 210 250)"><ellipse cx="180" cy="252" rx="66" ry="40" fill="${C.skin}"/><ellipse cx="180" cy="252" rx="66" ry="40" fill="none" stroke="#C99A7E" stroke-width="5"/></g>
-</svg>`;
-document.querySelector(".hero-art figcaption")?.remove();
-document.getElementById("heroArt").insertAdjacentHTML("beforeend","<figcaption>fig. 1 &mdash; the idea</figcaption>");
 
 /* ---------- doors ---------- */
 const doorsEl = document.getElementById("doors");
@@ -449,12 +450,16 @@ const countEl = document.getElementById("openCount");
 let opened = new Set(JSON.parse(localStorage.getItem("salami-xmas-2026")||"[]"));
 let active = null;
 
+/* today's door during Advent (Dec 1-25, local time); null otherwise */
+const now = new Date();
+const today = now.getMonth()===11 && now.getDate()<=25 ? now.getDate() : null;
+
 MEATS.forEach(meat=>{
   const b = document.createElement("button");
-  b.className = "door" + (meat.d===25 ? " christmas":"");
+  b.className = "door" + (meat.d===25 ? " christmas":"") + (meat.d===today ? " today":"");
   b.dataset.day = meat.d;
   b.setAttribute("role","gridcell");
-  b.setAttribute("aria-label", opened.has(meat.d) ? `Door ${meat.d}: ${meat.name}` : `Door ${meat.d}, not yet opened`);
+  b.setAttribute("aria-label", opened.has(meat.d) ? `Door ${meat.d}: ${meat.name}` : `Door ${meat.d}${meat.d===today ? ", today":""}, not yet opened`);
   b.innerHTML = `<span class="num">${meat.d}</span><span class="meat-mini" data-name="${meat.name}">${art(meat)}</span>`;
   b.addEventListener("click", ()=>openDoor(meat.d, b));
   doorsEl.appendChild(b);
@@ -577,6 +582,15 @@ document.addEventListener("keydown", e=>{
 });
 
 if(opened.size){ countEl.textContent = opened.size; }
+
+/* hero action: today's door, otherwise the first one not yet opened */
+const todayBtn = document.getElementById("todayBtn");
+const nextDoor = today || [...Array(25).keys()].map(i=>i+1).find(d=>!opened.has(d)) || 1;
+if(!today) todayBtn.textContent = "Open a door";
+todayBtn.addEventListener("click", ()=>{
+  openDoor(nextDoor, doorsEl.querySelector(`[data-day="${nextDoor}"]`));
+  if(!sheetMQ.matches) doorsEl.scrollIntoView({behavior:"smooth", block:"start"});
+});
 
 /* a shared link (#door-8) opens that door; on desktop, bring the calendar into view */
 const shared = location.hash.match(/^#door-(\d{1,2})$/);
